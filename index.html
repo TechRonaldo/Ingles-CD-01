@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#d4af37" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Câmara Cargo 11" />
+  <meta name="description" content="PWA Futurista Unificado (26 blocos, 240 flashcards Cebraspe): Processo Legislativo, RICD, Regimento Comum e Língua Inglesa." />
+  <link rel="manifest" href="manifest.json" />
+  <title>Câmara dos Deputados • Cargo 11 • Hub Futurista (240 Flashcards)</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-bright: #f5d061;
+      --gold-dark: #b8860b;
+      --gold-deep: #856108;
+      --cyan: #38bdf8;
+      --cyan-dark: #0284c7;
+      --amber: #f59e0b;
+      --amber-dark: #b45309;
+      --red: #f43f5e;
+      --red-dark: #be123c;
+      --bg: #f1f5f9;
+      --bg-grid: rgba(184, 134, 11, 0.08);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-alt: rgba(212, 175, 55, 0.08);
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(184, 134, 11, 0.28);
+      --glow: 0 0 22px rgba(212, 175, 55, 0.22);
+    }
+    html.dark {
+      --bg: #070b14;
+      --bg-grid: rgba(212, 175, 55, 0.07);
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-solid: #0f172a;
+      --surface-alt: rgba(212, 175, 55, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(212, 175, 55, 0.30);
+      --glow: 0 0 26px rgba(212, 175, 55, 0.25);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.10), transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(184, 134, 11, 0.10), transparent 40%),
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: auto, auto, auto, 44px 44px, 44px 44px;
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .font-display { font-family: 'Orbitron', 'Space Grotesk', sans-serif; }
+    .surface {
+      background: var(--surface);
+      border-color: var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .surface-alt { background: var(--surface-alt); }
+    .muted { color: var(--muted); }
+    .gold-text {
+      background: linear-gradient(135deg, #f5d061 0%, #d4af37 55%, #b8860b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gold-border { border-color: rgba(212, 175, 55, 0.45); box-shadow: var(--glow); }
+
+    .btn-3d { transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease; cursor: pointer; user-select: none; }
+    .btn-3d:active { transform: translateY(3px); }
+    .btn-gold {
+      background: linear-gradient(135deg, #e7c552 0%, #d4af37 55%, #b8860b 100%);
+      color: #0b1120;
+      box-shadow: 0 4px 0 var(--gold-deep), 0 0 18px rgba(212, 175, 55, 0.35);
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-gold:active { box-shadow: 0 0 0 var(--gold-deep), 0 0 10px rgba(212, 175, 55, 0.25); }
+    .btn-cyan {
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #fff;
+      box-shadow: 0 4px 0 #075985, 0 0 14px rgba(56, 189, 248, 0.25);
+    }
+    .btn-cyan:active { box-shadow: 0 0 0 #075985; }
+    .btn-orange {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      color: #0f172a;
+      box-shadow: 0 4px 0 #92400e;
+    }
+    .btn-orange:active { box-shadow: 0 0 0 #92400e; }
+    .btn-red {
+      background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+      color: #fff;
+      box-shadow: 0 4px 0 #9f1239;
+    }
+    .btn-red:active { box-shadow: 0 0 0 #9f1239; }
+    .btn-neutral {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 0 rgba(184, 134, 11, 0.22);
+    }
+    .btn-neutral:active { box-shadow: 0 0 0 rgba(184, 134, 11, 0.22); }
+
+    .tab-pill {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .tab-pill.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(184, 134, 11, 0.12));
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.25);
+    }
+    html:not(.dark) .tab-pill.active { color: var(--gold-dark); }
+
+    .perspective { perspective: 1300px; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 430px;
+      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flip-card-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 26px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), 0 0 22px rgba(212, 175, 55, 0.12);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      overflow-y: auto;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 8px 34px rgba(0, 0, 0, 0.4), 0 0 26px rgba(212, 175, 55, 0.22);
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.90));
+    }
+    html:not(.dark) .flip-back {
+      background: linear-gradient(160deg, rgba(255, 251, 235, 0.96), rgba(255, 255, 255, 0.94));
+    }
+
+    #watermark-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+      opacity: 0.055;
+      background-repeat: repeat;
+    }
+    html.dark #watermark-overlay { opacity: 0.07; }
+
+    .path-node {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .path-node:hover {
+      transform: translateY(-2px) scale(1.015);
+      border-color: var(--gold);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.24);
+    }
+    .path-node-circle {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+    }
+    .node-pending {
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.22), rgba(2, 132, 199, 0.28));
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+    }
+    .node-progress {
+      background: linear-gradient(145deg, rgba(245, 208, 97, 0.28), rgba(212, 175, 55, 0.32));
+      border-color: rgba(245, 208, 97, 0.7);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.3);
+    }
+    .node-done {
+      background: linear-gradient(135deg, #f5d061 0%, #d4af37 55%, #b8860b 100%);
+      border-color: #fde68a;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.45);
+      color: #0b1120;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.84); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in { animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  </style>
+</head>
+<body>
+  <div id="watermark-overlay" aria-hidden="true"></div>
+
+  <!-- MODAL CPF -->
+  <div id="cpf-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="surface gold-border border w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl pop-in">
+      <div class="text-center mb-5">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl btn-gold text-3xl mb-3">⚡</div>
+        <h1 class="font-display text-2xl font-black tracking-wider gold-text">CÂMARA CARGO 11</h1>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] muted mt-1.5">Hub Futurista • Processo Legislativo & Inglês</p>
+        <span class="inline-block mt-3 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-bold tracking-widest">
+          26 BLOCOS • 240 FLASHCARDS • CEBRASPE
+        </span>
+      </div>
+      <div class="bg-amber-500/10 border border-amber-400/35 rounded-2xl p-3.5 mb-5 text-xs font-medium leading-relaxed">
+        🔒 <strong>Acesso licenciado para uso pessoal.</strong> Informe seu CPF para liberar o hub unificado. Ele será exibido como marca d'água dinâmica e salvo de forma mascarada.
+      </div>
+      <form id="cpf-form" class="space-y-4">
+        <div>
+          <label for="cpf-input" class="block text-[11px] font-bold uppercase tracking-widest muted mb-1.5">Identificação (CPF)</label>
+          <input id="cpf-input" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"
+                 class="w-full px-4 py-3.5 text-lg font-bold tracking-widest text-center rounded-2xl border border-amber-500/40 focus:border-amber-400 focus:outline-none bg-slate-900/40" required />
+          <p id="cpf-error" class="text-xs font-bold text-rose-400 mt-2 hidden text-center">Digite um CPF válido com 11 dígitos.</p>
+        </div>
+        <button type="submit" class="w-full btn-3d btn-gold py-3.5 rounded-2xl text-sm font-display font-extrabold uppercase tracking-widest">Iniciar Sistema</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL INFO CPF -->
+  <div id="cpf-info-modal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="surface gold-border border w-full max-w-sm rounded-3xl p-6 shadow-2xl pop-in text-center">
+      <h3 class="font-display text-lg font-black gold-text mb-2">LICENÇA ATIVA</h3>
+      <p class="text-xs font-medium muted mb-4">CPF mascarado autenticado nesta sessão:</p>
+      <div id="cpf-info-value" class="font-display font-bold text-lg tracking-widest py-3 rounded-2xl bg-amber-500/10 border border-amber-400/30 mb-4">***.***.***-**</div>
+      <div class="flex flex-col gap-2.5">
+        <button id="btn-change-cpf" class="w-full btn-3d btn-gold py-3 rounded-2xl font-display font-bold text-xs uppercase tracking-wider">Alterar CPF</button>
+        <button id="btn-close-cpf-info" class="w-full btn-3d btn-neutral py-2.5 rounded-2xl font-bold text-xs uppercase tracking-wider">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER HUD -->
+  <header class="sticky top-0 z-30 surface border-b">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <button id="btn-home" class="flex items-center gap-2.5 text-left cursor-pointer" title="Voltar ao Hub">
+        <span class="w-10 h-10 rounded-xl btn-gold flex items-center justify-center text-lg font-black">🏛️</span>
+        <div class="hidden sm:block leading-tight">
+          <div class="font-display font-black text-xs tracking-wider gold-text">CÂMARA CARGO 11</div>
+          <div class="text-[10px] font-semibold muted uppercase tracking-widest">Proc. Leg. + Inglês • 240</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/35" title="Ofensiva">
+          <span>🔥</span><span id="stat-streak" class="font-bold text-amber-300 text-xs sm:text-sm">0</span>
+        </div>
+        <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-yellow-500/15 border border-yellow-400/35" title="XP total">
+          <span>⚡</span><span id="stat-xp" class="font-bold text-yellow-300 text-xs sm:text-sm">0</span>
+        </div>
+        <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-400/15 border border-amber-300/40" title="Itens dominados">
+          <span>✦</span><span id="stat-mastered" class="font-bold text-amber-200 text-xs sm:text-sm">0/240</span>
+        </div>
+        <button id="btn-top-review" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-400/35 text-rose-400 font-bold text-xs sm:text-sm cursor-pointer" title="Revisão Rápida">
+          <span>🎯</span><span id="stat-review-count">0</span>
+        </button>
+        <button id="btn-theme" class="w-9 h-9 rounded-xl border surface flex items-center justify-center text-sm cursor-pointer" title="Alternar Escuro/Claro">☀️</button>
+        <button id="btn-sound" class="w-9 h-9 rounded-xl border surface flex items-center justify-center text-sm cursor-pointer" title="Som">🔊</button>
+        <button id="btn-cpf-info" class="w-9 h-9 rounded-xl border surface flex items-center justify-center text-sm cursor-pointer" title="CPF">🔒</button>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-slate-500/20">
+      <div id="overall-progress-bar" class="h-full transition-all duration-500" style="width: 0%; background: linear-gradient(90deg, #b8860b, #d4af37, #f5d061); box-shadow: 0 0 10px rgba(212,175,55,0.65);"></div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-6">
+    <!-- TELA 1: HUB / TRILHA -->
+    <section id="view-path">
+      <div class="surface gold-border border rounded-3xl p-5 sm:p-6 mb-5 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 relative z-10">
+          <div>
+            <span class="inline-block text-[10px] font-display font-bold uppercase tracking-[0.2em] bg-amber-500/15 border border-amber-400/40 text-amber-300 px-3 py-1 rounded-full mb-2">
+              Edital Cargo 11 • Hub Unificado
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl font-black gold-text leading-tight">Processo Legislativo & Língua Inglesa</h2>
+            <p class="text-xs sm:text-sm muted mt-1.5">
+              RICD (Res. 17/1989) • Regimento Comum (Res. 1/1970-CN) • Idioms • Phrasal Verbs • Conectivos • Gramática
+            </p>
+          </div>
+          <div class="bg-amber-500/10 border border-amber-400/35 rounded-2xl px-5 py-3 text-center shrink-0">
+            <div id="path-blocks-done" class="font-display text-2xl font-black gold-text">0/26</div>
+            <div class="text-[10px] font-bold uppercase tracking-widest muted">Blocos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILTRO DE MÓDULOS -->
+      <div class="grid grid-cols-3 gap-2.5 mb-5">
+        <button data-filter="all" class="tab-pill active rounded-2xl py-2.5 px-3 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+          <span>⚡</span><span>Todos (240)</span>
+        </button>
+        <button data-filter="proc_leg" class="tab-pill rounded-2xl py-2.5 px-3 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+          <span>⚖️</span><span>Proc. Leg. (90)</span>
+        </button>
+        <button data-filter="ingles" class="tab-pill rounded-2xl py-2.5 px-3 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+          <span>🇬🇧</span><span>Inglês (150)</span>
+        </button>
+      </div>
+
+      <!-- REVISÃO RÁPIDA -->
+      <div class="surface border border-rose-500/35 rounded-2xl p-4 mb-6 flex items-center justify-between gap-3 flex-wrap">
+        <div>
+          <div class="font-display font-bold text-rose-400 text-xs sm:text-sm tracking-wider">🎯 MODO REVISÃO RÁPIDA (CEBRASPE)</div>
+          <div id="review-bar-desc" class="text-xs muted mt-0.5">Nenhum item marcado para reforço no momento.</div>
+        </div>
+        <button id="btn-start-review" class="btn-3d btn-red px-4 py-2.5 rounded-xl text-xs font-display font-bold uppercase tracking-wider opacity-50 cursor-not-allowed" disabled>
+          Revisar Agora
+        </button>
+      </div>
+
+      <!-- GRADE DE BLOCOS -->
+      <div id="path-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pb-8"></div>
+    </section>
+
+    <!-- TELA 2: ESTUDO -->
+    <section id="view-study" class="hidden">
+      <div class="flex items-center gap-3 mb-5">
+        <button id="btn-back-path" class="btn-3d btn-neutral w-10 h-10 rounded-xl flex items-center justify-center font-bold text-base">✕</button>
+        <div class="flex-1">
+          <div class="flex items-center justify-between text-xs font-bold muted mb-1.5">
+            <span id="study-unit-title" class="truncate pr-2">Bloco 1</span>
+            <span id="study-progress-text" class="shrink-0 text-amber-400">0 / 9</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-500/20 rounded-full overflow-hidden border border-amber-500/20">
+            <div id="study-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #b8860b, #d4af37, #f5d061);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="perspective max-w-xl mx-auto">
+        <div id="flashcard" class="flip-card-inner" role="button" tabindex="0" aria-label="Virar flashcard">
+          <div class="flip-face">
+            <div class="flex items-center justify-between gap-2">
+              <span id="card-tag" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-bold uppercase tracking-wider">Tópico</span>
+              <span id="card-counter" class="text-xs font-semibold muted">1 na fila</span>
+            </div>
+
+            <div class="my-4 text-center">
+              <div id="card-module-pill" class="text-[10px] font-display font-bold uppercase tracking-[0.2em] muted mb-2">Módulo</div>
+              <h3 id="card-front-term" class="font-display text-lg sm:text-xl font-black leading-snug gold-text">Tema</h3>
+              <div class="surface-alt border border-amber-500/25 rounded-2xl p-4 mt-4 text-left">
+                <div id="card-front-label" class="text-[10px] font-display font-bold uppercase tracking-widest text-amber-400 mb-1.5">Questão / Enunciado</div>
+                <p id="card-front-statement" class="text-sm sm:text-base font-medium leading-relaxed"></p>
+              </div>
+            </div>
+
+            <div class="text-center text-xs font-medium muted">
+              👆 Toque no card ou pressione <kbd class="px-2 py-0.5 rounded border border-amber-500/35 surface text-[11px] font-bold">Espaço</kbd> para revelar
+            </div>
+          </div>
+
+          <div class="flip-face flip-back">
+            <div class="flex items-center justify-between gap-2">
+              <span id="card-verdict-badge" class="px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider">GABARITO</span>
+              <span class="text-xs font-bold text-amber-400">↻ Virar</span>
+            </div>
+
+            <div class="my-3 space-y-3">
+              <div class="surface rounded-2xl p-3.5 border border-amber-500/30">
+                <div class="text-[10px] font-display font-bold uppercase tracking-widest text-amber-400 mb-1">Fundamentação / Tradução</div>
+                <p id="card-back-logic" class="text-sm font-medium leading-relaxed"></p>
+              </div>
+              <div class="bg-sky-500/10 rounded-2xl p-3.5 border border-sky-400/35">
+                <div class="text-[10px] font-display font-bold uppercase tracking-widest text-sky-400 mb-1">⚠️ Pegadinha / Dica de Prova</div>
+                <p id="card-back-trap" class="text-xs sm:text-sm font-medium leading-relaxed"></p>
+              </div>
+            </div>
+
+            <div class="text-center text-[11px] font-semibold text-amber-300">Avalie seu domínio abaixo 👇</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="action-buttons" class="max-w-xl mx-auto mt-5 grid grid-cols-2 gap-3.5 opacity-40 pointer-events-none transition-opacity duration-200">
+        <button id="btn-review" class="btn-3d btn-orange py-3.5 px-4 rounded-2xl font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider">↻ Reforçar</button>
+        <button id="btn-master" class="btn-3d btn-gold py-3.5 px-4 rounded-2xl font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider">✦ Dominei (+10 XP)</button>
+      </div>
+    </section>
+
+    <!-- TELA 3: CONCLUSÃO -->
+    <section id="view-complete" class="hidden max-w-md mx-auto text-center py-8">
+      <div class="surface gold-border border rounded-3xl p-8 shadow-2xl pop-in">
+        <div class="text-6xl mb-3">🏆</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-black gold-text">MISSÃO CONCLUÍDA</h2>
+        <p id="complete-unit-name" class="muted font-medium mt-2 text-sm"></p>
+        <div class="grid grid-cols-2 gap-3 my-6">
+          <div class="bg-amber-500/15 border border-amber-400/40 rounded-2xl p-4">
+            <div class="text-[10px] font-display font-bold uppercase tracking-widest text-amber-300">XP Ganho</div>
+            <div id="complete-xp-earned" class="font-display text-2xl font-black gold-text mt-1">+0 ⚡</div>
+          </div>
+          <div class="bg-orange-500/15 border border-orange-400/35 rounded-2xl p-4">
+            <div class="text-[10px] font-display font-bold uppercase tracking-widest text-orange-300">Ofensiva</div>
+            <div id="complete-streak" class="font-display text-2xl font-black text-orange-300 mt-1">0d 🔥</div>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <button id="btn-complete-home" class="w-full btn-3d btn-gold py-3.5 rounded-2xl font-display font-extrabold text-xs uppercase tracking-widest">Voltar ao Hub</button>
+          <button id="btn-complete-replay" class="w-full btn-3d btn-neutral py-3 rounded-2xl font-bold text-xs uppercase tracking-wider">Rever este bloco</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900/95 border border-amber-400/45 text-amber-200 text-xs font-bold tracking-wide shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    const BLOCKS = [{"id": 1, "origId": 1, "module": "proc_leg", "moduleLabel": "Processo Legislativo", "title": "Procedimento Legislativo & Tipos", "subtitle": "Ordinário, abreviado, sumário, sumaríssimo, especial e concentrado", "icon": "⚖️", "cards": [{"id": "pl_b1c1", "tag": "1.1 Procedimento Legislativo", "term": "Procedimento Ordinário vs. Sumário", "verdict": "ERRADO", "statement": "No procedimento sumário (CF, art. 64), o prazo de até 45 dias para apreciação da Câmara vale apenas para projetos de iniciativa do Presidente da República, não para qualquer projeto de lei ordinária.", "logic": "A CF/88 restringe o rito sumário (art. 64) à iniciativa presidencial; o ordinário é o rito residual.", "trap": "Cebraspe costuma generalizar prazos do art. 64 para todas as proposições."}, {"id": "pl_b1c2", "tag": "1.1 Procedimento Legislativo", "term": "Procedimento Abreviado (Art. 24, II, RICD)", "verdict": "CERTO", "statement": "O poder conclusivo das comissões permite a dispensa da competência do Plenário, salvo recurso de 1/10 dos membros da Casa.", "logic": "Rito abreviado/conclusivo agiliza a pauta, mas mantém a cláusula de salvaguarda de 1/10 dos deputados.", "trap": "Atenção: PEC e certas matérias não admitem apreciação conclusiva."}, {"id": "pl_b1c3", "tag": "1.1 Procedimento Legislativo", "term": "Procedimento Sumaríssimo", "verdict": "ERRADO", "statement": "O termo 'sumaríssimo' é típico do processo trabalhista, não constituindo modalidade autônoma de processo legislativo federal na CF/88.", "logic": "Em provas do Cebraspe, expressões importadas de outros ramos jurídicos costumam indicar item incorreto.", "trap": "Não confunda rito legislativo com ritos processuais."}, {"id": "pl_b1c4", "tag": "1.1 Procedimento Legislativo", "term": "Controle Concentrado vs. Processo Legislativo", "verdict": "CERTO", "statement": "O controle concentrado de constitucionalidade ocorre no STF por via de ação direta, não se confundindo com as fases ordinárias de formação da lei.", "logic": "O enunciado do edital cita 'concentrado' em interface com o sistema constitucional; no processo legislativo, o controle preventivo ocorre nas CCJ.", "trap": "Diferencie controle preventivo (CCJ/veto) de controle repressivo concentrado (ADI/ADC)."}, {"id": "pl_b1c5", "tag": "1.1 Procedimento Legislativo", "term": "Procedimentos Especiais", "verdict": "CERTO", "statement": "PEC, leis orçamentárias (PPA, LDO, LOA) e códigos seguem procedimentos especiais com regras próprias de discussão, emendas e quórum.", "logic": "Procedimento especial derroga regras do rito ordinário nos pontos expressamente disciplinados.", "trap": "Emendas orçamentárias têm prazos e comissões próprias."}, {"id": "pl_b1c6", "tag": "1.1 Procedimento Legislativo", "term": "Etapas do Processo Legislativo", "verdict": "CERTO", "statement": "A doutrina divide o processo legislativo em iniciativa, discussão, votação, sanção ou veto, promulgação e publicação.", "logic": "A promulgação atesta a existência da lei; a publicação confere eficácia/publicidade geral.", "trap": "Sanção tácita ocorre no silêncio do Presidente por 15 dias úteis."}, {"id": "pl_b1c7", "tag": "1.1 Procedimento Legislativo", "term": "Irretratabilidade da Iniciativa", "verdict": "ERRADO", "statement": "A apresentação de projeto de lei de iniciativa privativa do Presidente da República impede qualquer emenda parlamentar, ainda que pertinente.", "logic": "Admite-se emenda parlamentar desde que não haja aumento de despesa (ressalvadas exceções constitucionais) nem pertinência temática violada.", "trap": "Cuidado com absolutos como 'impede qualquer emenda'."}, {"id": "pl_b1c8", "tag": "1.1 Procedimento Legislativo", "term": "Sanção e Promulgação pelo Presidente do Senado", "verdict": "CERTO", "statement": "Se o Presidente da República não promulgar a lei nos prazos constitucionais, o Presidente do Senado o fará em 48 horas; se este não o fizer, caberá ao Vice-Presidente do Senado.", "logic": "Cadeia sucessória da promulgação é questão clássica de literalidade.", "trap": "Não confunda promulgação substitutiva com sanção."}, {"id": "pl_b1c9", "tag": "1.1 Procedimento Legislativo", "term": "Veto Parcial e Texto", "verdict": "ERRADO", "statement": "O veto parcial pode incidir sobre palavras isoladas ou expressões de um artigo, desde que preservado o sentido da frase.", "logic": "CF, art. 66, § 2º: o veto parcial somente abrangerá texto integral de artigo, de parágrafo, de inciso ou de alínea.", "trap": "Palavras isoladas não podem ser vetadas."}]}, {"id": 2, "origId": 2, "module": "proc_leg", "moduleLabel": "Processo Legislativo", "title": "Comissões, Votação, Sanção e Veto", "subtitle": "Pareceres, deliberação, quórum, sanção tácita/expressa e veto", "icon": "🗳️", "cards": [{"id": "pl_b2c1", "tag": "1.2 Comissões e Veto", "term": "Parecer de Comissão", "verdict": "CERTO", "statement": "O parecer é o pronunciamento de comissão sobre matéria sujeita a seu estudo, devendo concluir pela aprovação ou rejeição, total ou parcial.", "logic": "No RICD, o relator apresenta voto e a comissão delibera para formar o parecer.", "trap": "Parecer terminativo da CCJ sobre inconstitucionalidade pode arquivar a matéria."}, {"id": "pl_b2c2", "tag": "1.2 Comissões e Veto", "term": "Comissão Mista e Parecer", "verdict": "CERTO", "statement": "No Congresso Nacional, comissões mistas emitem parecer sobre Medidas Provisórias e matérias de tramitação conjunta.", "logic": "A atuação conjunta observa o Regimento Comum (Res. 1/1970-CN) e normas constitucionais.", "trap": "Verifique sempre o quórum de instalação e deliberação."}, {"id": "pl_b2c3", "tag": "1.2 Comissões e Veto", "term": "Quórum de Maioria Absoluta", "verdict": "CERTO", "statement": "A aprovação de lei complementar exige maioria absoluta dos membros de cada Casa do Congresso Nacional.", "logic": "Maioria absoluta = primeiro número inteiro superior à metade dos membros (na Câmara, 257 de 513).", "trap": "Não confunda maioria absoluta com maioria dos presentes."}, {"id": "pl_b2c4", "tag": "1.2 Comissões e Veto", "term": "Derrubada de Veto", "verdict": "CERTO", "statement": "O veto é apreciado em sessão conjunta, em escrutínio aberto (regra atual), e só é rejeitado pelo voto da maioria absoluta de deputados e senadores, computados em separado.", "logic": "A contagem é separada em cada Casa, exigindo maioria absoluta em ambas.", "trap": "Veto mantido não exige quórum qualificado para subsistir."}, {"id": "pl_b2c5", "tag": "1.2 Comissões e Veto", "term": "Efeito Devolutivo do Veto", "verdict": "ERRADO", "statement": "A rejeição do veto presidencial transfere ao Poder Executivo a competência para redigir novo texto substitutivo.", "logic": "Rejeitado o veto, o projeto é enviado ao Presidente da República para promulgação em 48 horas.", "trap": "O Legislativo não devolve ao Executivo para reescrever."}, {"id": "pl_b2c6", "tag": "1.2 Comissões e Veto", "term": "Deliberação em Turnos", "verdict": "CERTO", "statement": "Proposta de Emenda à Constituição é discutida e votada em cada Casa do Congresso Nacional, em dois turnos.", "logic": "Em cada turno, exige-se 3/5 dos votos dos respectivos membros.", "trap": "Turnos distintos são exigência constitucional."}, {"id": "pl_b2c7", "tag": "1.2 Comissões e Veto", "term": "Votação Nominal vs. Simbólica", "verdict": "CERTO", "statement": "No RICD, a votação simbólica é a regra prática em Plenário quando não há requerimento de nominal ou secreta nas hipóteses cabíveis.", "logic": "A votação nominal registra individualmente o voto de cada deputado.", "trap": "Fique atento às hipóteses de voto aberto por imposição constitucional."}, {"id": "pl_b2c8", "tag": "1.2 Comissões e Veto", "term": "Prejudicialidade de Proposição", "verdict": "CERTO", "statement": "Considera-se prejudicada a proposição cuja discussão ou votação se tornou superada por outra já aprovada ou rejeitada na mesma sessão legislativa.", "logic": "Evita deliberações contraditórias sobre matéria idêntica no mesmo período.", "trap": "A prejudicialidade é declarada pela Presidência, cabendo recurso."}, {"id": "pl_b2c9", "tag": "1.2 Comissões e Veto", "term": "Sanção Expressa e Efeito", "verdict": "ERRADO", "statement": "A sanção expressa de projeto de lei aprovado pelo Congresso dispensa a publicação oficial para produzir efeitos perante terceiros.", "logic": "A publicação no Diário Oficial é condição de eficácia/publicidade externa.", "trap": "Sanção não substitui publicação."}]}, {"id": 3, "origId": 3, "module": "proc_leg", "moduleLabel": "Processo Legislativo", "title": "Matérias Legislativas", "subtitle": "PLO, PLC, PLD, Medida Provisória, PDL, Resolução e PEC", "icon": "📜", "cards": [{"id": "pl_b3c1", "tag": "1.3 Matérias Legislativas", "term": "Lei Complementar vs. Lei Ordinária", "verdict": "CERTO", "statement": "Não há hierarquia constitucional entre lei complementar e lei ordinária; a diferença reside no âmbito material e no quórum de aprovação.", "logic": "Matérias reservadas pela CF a lei complementar não podem ser disciplinadas por lei ordinária.", "trap": "Cebraspe costuma errar ao afirmar superioridade hierárquica da LC."}, {"id": "pl_b3c2", "tag": "1.3 Matérias Legislativas", "term": "Lei Delegada", "verdict": "ERRADO", "statement": "A lei delegada é elaborada pelo Presidente da República, mediante resolução do Congresso Nacional, sendo vedada a delegação de matérias reservadas a lei complementar.", "logic": "A delegação ocorre por resolução do CN (art. 68 da CF), especificando conteúdo e termos.", "trap": "Não há delegação para orçamento, nacionalidade, cidadania ou direitos individuais."}, {"id": "pl_b3c3", "tag": "1.3 Matérias Legislativas", "term": "Medida Provisória e Relevância", "verdict": "CERTO", "statement": "Em caso de relevância e urgência, o Presidente da República pode adotar medidas provisórias, com força de lei, submetendo-as de imediato ao Congresso Nacional.", "logic": "Prazo inicial de 60 dias, prorrogável uma vez por igual período.", "trap": "MP não pode versar sobre matérias vedadas pelo art. 62, § 1º, da CF."}, {"id": "pl_b3c4", "tag": "1.3 Matérias Legislativas", "term": "Reedição de Medida Provisória", "verdict": "ERRADO", "statement": "É permitida a reedição, na mesma sessão legislativa, de medida provisória que tenha sido rejeitada ou que tenha perdido sua eficácia por decurso de prazo.", "logic": "CF, art. 62, § 10: é vedada a reedição na mesma sessão legislativa.", "trap": "Pegadinha clássica de literalidade constitucional."}, {"id": "pl_b3c5", "tag": "1.3 Matérias Legislativas", "term": "Decreto Legislativo", "verdict": "CERTO", "statement": "O projeto de decreto legislativo destina-se a regular matérias de competência exclusiva do Congresso Nacional (art. 49 da CF) e não está sujeito à sanção presidencial.", "logic": "Tratados internacionais e sustação de atos normativos do Executivo são exemplos típicos.", "trap": "Sem sanção nem veto presidencial."}, {"id": "pl_b3c6", "tag": "1.3 Matérias Legislativas", "term": "Projeto de Resolução", "verdict": "CERTO", "statement": "A resolução regula matérias de competência privativa da Câmara dos Deputados ou do Senado Federal, como regimento interno e suspensão de execução de lei.", "logic": "Também dispensa sanção do Presidente da República.", "trap": "Diferencie decreto legislativo (CN) de resolução (Casa específica)."}, {"id": "pl_b3c7", "tag": "1.3 Matérias Legislativas", "term": "PEC e Limites Circunstanciais", "verdict": "CERTO", "statement": "A Constituição não poderá ser emendada na vigência de intervenção federal, de estado de defesa ou de estado de sítio.", "logic": "Limitações circunstanciais bloqueiam tramitação de PEC durante crises excepcionais.", "trap": "Cláusulas pétreas (art. 60, § 4º) são limites materiais."}, {"id": "pl_b3c8", "tag": "1.3 Matérias Legislativas", "term": "Reapresentação de PEC Rejeitada", "verdict": "CERTO", "statement": "A matéria constante de proposta de emenda rejeitada ou havida por prejudicada não pode ser objeto de nova proposta na mesma sessão legislativa.", "logic": "Princípio da irrepetibilidade relativa na mesma sessão legislativa.", "trap": "Exceções dependem de iniciativa da maioria absoluta dos membros de qualquer das Casas."}, {"id": "pl_b3c9", "tag": "1.3 Matérias Legislativas", "term": "Conversão de MP em Lei", "verdict": "ERRADO", "statement": "A aprovação de medida provisória pelo Congresso Nacional sem alterações converte-a em decreto legislativo.", "logic": "Converte-a em lei (lei de conversão), promulgada pelo Presidente do Senado se houver emendas ou pelo rito próprio.", "trap": "Não vira decreto legislativo."}]}, {"id": 4, "origId": 4, "module": "proc_leg", "moduleLabel": "Processo Legislativo", "title": "Indicações, Pareceres e Requerimentos", "subtitle": "Instrumentos regimentais, efeitos e controle de vetos", "icon": "📌", "cards": [{"id": "pl_b4c1", "tag": "1.4 Indicações e Requerimentos", "term": "Indicação no RICD", "verdict": "CERTO", "statement": "Indicação é a proposição pela qual o Deputado sugere a outro Poder a adoção de providência, ou a manifestação de órgão da Câmara sobre matéria de sua competência.", "logic": "Não tem força vinculante; atua como instrumento de estímulo ou orientação.", "trap": "Diferencie indicação de requerimento de informação."}, {"id": "pl_b4c2", "tag": "1.4 Indicações e Requerimentos", "term": "Requerimento de Informação", "verdict": "ERRADO", "statement": "Os requerimentos de informação dirigidos a Ministros de Estado importam crime de responsabilidade apenas se respondidos com atraso superior a 90 dias.", "logic": "CF, art. 50, § 2º: a recusa ou o não atendimento no prazo de 30 dias, bem como a prestação de informações falsas, importam crime de responsabilidade.", "trap": "Prazo constitucional é de 30 dias."}, {"id": "pl_b4c3", "tag": "1.4 Indicações e Requerimentos", "term": "Parecer e Voto em Separado", "verdict": "CERTO", "statement": "Membro de comissão que discordar do relator pode apresentar voto em separado, que integrará o processo para ciência do Plenário.", "logic": "Garante registro da divergência técnica ou política na instrução legislativa.", "trap": "Voto em separado não substitui o parecer aprovado pela comissão."}, {"id": "pl_b4c4", "tag": "1.4 Indicações e Requerimentos", "term": "Efeito Suspensivo do Veto", "verdict": "CERTO", "statement": "O veto presidencial sobrestará a deliberação de outras matérias na ordem do dia da sessão conjunta, nos termos do Regimento Comum e da CF.", "logic": "A apreciação do veto tem prioridade regimental após esgotados os prazos.", "trap": "Atente para os prazos constitucionais de 30 dias corridos."}, {"id": "pl_b4c5", "tag": "1.4 Indicações e Requerimentos", "term": "Requerimento de Urgência", "verdict": "CERTO", "statement": "O requerimento de urgência dispensa exigências regimentais, como interstícios, para acelerar a inclusão da matéria na Ordem do Dia.", "logic": "Requer quórum específico previsto no RICD (ex.: maioria absoluta ou líderes).", "trap": "Urgência não dispensa parecer, salvo exceções regimentais."}, {"id": "pl_b4c6", "tag": "1.4 Indicações e Requerimentos", "term": "Veto por Inconstitucionalidade", "verdict": "CERTO", "statement": "O veto jurídico (inconstitucionalidade) e o veto político (contrariedade ao interesse público) são ambos suscetíveis de apreciação pelo Congresso Nacional.", "logic": "O Congresso não está adstrito ao fundamento invocado pelo Presidente para derrubar o veto.", "trap": "A derrubada exige maioria absoluta em cada Casa."}, {"id": "pl_b4c7", "tag": "1.4 Indicações e Requerimentos", "term": "Indicação para Órgão Interno", "verdict": "ERRADO", "statement": "Indicações no âmbito do RICD são exclusivamente externas, dirigidas ao Poder Executivo ou ao Judiciário.", "logic": "Podem também sugerir providências a órgãos internos da própria Câmara.", "trap": "Evite generalizações como 'exclusivamente'."}, {"id": "pl_b4c8", "tag": "1.4 Indicações e Requerimentos", "term": "Requerimento de Convocação de Ministro", "verdict": "CERTO", "statement": "A Mesa da Câmara dos Deputados pode encaminhar pedidos escritos de informações a Ministros de Estado, e as comissões podem convocá-los para prestar esclarecimentos.", "logic": "Convocação é obrigatória; comparecimento espontâneo é facultativo.", "trap": "Diferencie convocação de convite."}, {"id": "pl_b4c9", "tag": "1.4 Indicações e Requerimentos", "term": "Destaque para Votação em Separado", "verdict": "CERTO", "statement": "O destaque permite isolar parte de proposição (emenda, artigo, expressão) para votação autônoma em Plenário.", "logic": "Ferramenta estratégica de técnica legislativa e registro de posições.", "trap": "Destaque supressivo pode inviabilizar o texto remanescente."}]}, {"id": 5, "origId": 5, "module": "proc_leg", "moduleLabel": "Processo Legislativo", "title": "Iniciativa Legislativa", "subtitle": "Presidência da República, Congresso, Tribunais e Cidadãos", "icon": "✍️", "cards": [{"id": "pl_b5c1", "tag": "1.5 Iniciativa Legislativa", "term": "Iniciativa Popular de Lei", "verdict": "CERTO", "statement": "A iniciativa popular pode ser exercida pela apresentação à Câmara dos Deputados de projeto de lei subscrito por, no mínimo, 1% do eleitorado nacional.", "logic": "Exige distribuição por pelo menos 5 Estados, com não menos de 0,3% dos eleitores de cada um.", "trap": "Iniciativa popular não se aplica diretamente a PEC na CF/88."}, {"id": "pl_b5c2", "tag": "1.5 Iniciativa Legislativa", "term": "Iniciativa Privativa do Presidente", "verdict": "CERTO", "statement": "São de iniciativa privativa do Presidente da República as leis que disponham sobre efetivos das Forças Armadas e servidores da União no Executivo.", "logic": "A usurpação de iniciativa privativa gera vício formal insanável pela sanção.", "trap": "Sanção não convalida vício de iniciativa."}, {"id": "pl_b5c3", "tag": "1.5 Iniciativa Legislativa", "term": "Iniciativa dos Tribunais Superiores", "verdict": "CERTO", "statement": "Os Tribunais Superiores têm iniciativa de lei para alterar a organização e a divisão judiciárias, bem como criar ou extinguir cargos de seus serviços.", "logic": "Observa-se o limite orçamentário e as diretrizes da LDO.", "trap": "STF e Tribunais Superiores têm legitimidade concorrente/privativa conforme o caso."}, {"id": "pl_b5c4", "tag": "1.5 Iniciativa Legislativa", "term": "Iniciativa de PEC", "verdict": "ERRADO", "statement": "A Constituição poderá ser emendada mediante proposta de 1/3, no mínimo, dos membros da Câmara dos Deputados ou do Senado Federal, além do Presidente da República e de mais da metade das Assembleias Legislativas.", "logic": "O erro típico do Cebraspe é incluir iniciativa popular de PEC ou alterar o quórum de 1/3.", "trap": "Confira sempre o art. 60 da CF."}, {"id": "pl_b5c5", "tag": "1.5 Iniciativa Legislativa", "term": "Iniciativa de Lei Complementar", "verdict": "ERRADO", "statement": "A iniciativa de lei complementar pertence exclusivamente ao Presidente da República.", "logic": "A iniciativa de LC segue as mesmas regras gerais e privativas da lei ordinária, conforme a matéria.", "trap": "Não há exclusividade genérica do Executivo para LC."}, {"id": "pl_b5c6", "tag": "1.5 Iniciativa Legislativa", "term": "Iniciativa Parlamentar em Matéria Tributária", "verdict": "CERTO", "statement": "Em regra, a jurisprudência do STF admite iniciativa parlamentar em matéria tributária, não se confundindo com iniciativa privativa orçamentária.", "logic": "Atenção ao recorte de provas de processo legislativo e jurisprudência.", "trap": "Evite confundir matéria tributária com lei orçamentária."}, {"id": "pl_b5c7", "tag": "1.5 Iniciativa Legislativa", "term": "Iniciativa do Ministério Público", "verdict": "CERTO", "statement": "O Procurador-Geral da República pode propor leis sobre organização e carreira do MPU, nos termos constitucionais.", "logic": "Legitimidade institucional específica prevista na CF/88.", "trap": "Não se confunde com iniciativa popular."}, {"id": "pl_b5c8", "tag": "1.5 Iniciativa Legislativa", "term": "Emenda em Projeto de Iniciativa Privativa", "verdict": "ERRADO", "statement": "É vedada qualquer emenda parlamentar a projetos de lei de iniciativa exclusiva do Presidente da República.", "logic": "A vedação incide sobre emendas que acarretem aumento de despesa (ressalvadas exceções constitucionais).", "trap": "A restrição é qualificada, não absoluta."}, {"id": "pl_b5c9", "tag": "1.5 Iniciativa Legislativa", "term": "Iniciativa de Lei Delegada", "verdict": "CERTO", "statement": "A lei delegada não é de iniciativa própria do Congresso, mas sim delegada a ele pelo Presidente da República por meio de resolução.", "logic": "O Legislativo fixa os limites materiais da delegação.", "trap": "Atenção à dinâmica entre Executivo e Legislativo."}]}, {"id": 6, "origId": 6, "module": "proc_leg", "moduleLabel": "Processo Legislativo", "title": "RICD: Órgãos e Comissões (Arts. 25–64)", "subtitle": "Resolução nº 17/1989 — Mesa, Colégio de Líderes e Comissões", "icon": "🏛️", "cards": [{"id": "pl_b6c1", "tag": "2.1 RICD Arts. 25–64", "term": "Mesa Diretora (RICD)", "verdict": "CERTO", "statement": "A Mesa compõe-se de Presidência e de Secretaria e tem por finalidade a direção dos trabalhos legislativos e dos serviços administrativos da Câmara.", "logic": "Mandato de dois anos, vedada a recondução para o mesmo cargo na eleição imediatamente subsequente.", "trap": "Verifique sempre a regra de recondução na Mesa."}, {"id": "pl_b6c2", "tag": "2.1 RICD Arts. 25–64", "term": "Comissões Permanentes e Temporárias", "verdict": "CERTO", "statement": "As comissões da Câmara dos Deputados são permanentes ou temporárias, sendo estas últimas as CPIs, as especiais e as de representação.", "logic": "A composição observa a representação proporcional dos partidos ou blocos parlamentares.", "trap": "CPI tem poderes de investigação próprios das autoridades judiciais."}, {"id": "pl_b6c3", "tag": "2.1 RICD Arts. 25–64", "term": "Colégio de Líderes", "verdict": "CERTO", "statement": "O Colégio de Líderes reúne os líderes da Maioria, da Minoria, dos partidos políticos e dos blocos parlamentares, funcionando como instância de coordenação.", "logic": "Auxilia na definição da pauta e dos procedimentos regimentais.", "trap": "Líder do Governo não integra o Colégio na mesma condição de partido/bloco."}, {"id": "pl_b6c4", "tag": "2.1 RICD Arts. 25–64", "term": "CPI e Prazo de Funcionamento", "verdict": "ERRADO", "statement": "As Comissões Parlamentares de Inquérito têm prazo indeterminado de funcionamento, independentemente de fato determinado.", "logic": "CF, art. 58, § 3º: criação mediante requerimento de 1/3 dos membros, para apuração de fato determinado e por prazo certo.", "trap": "Três requisitos cumulativos da CPI."}, {"id": "pl_b6c5", "tag": "2.1 RICD Arts. 25–64", "term": "Competência das Comissões (Art. 32, RICD)", "verdict": "CERTO", "statement": "Cabe às comissões discutir e votar projetos de lei que dispensarem a competência do Plenário, na forma do Regimento.", "logic": "A competência é ratione materiae (por área temática).", "trap": "CCJ analisa constitucionalidade, juridicidade e técnica legislativa."}, {"id": "pl_b6c6", "tag": "2.1 RICD Arts. 25–64", "term": "Presidência da Câmara", "verdict": "CERTO", "statement": "O Presidente da Câmara dos Deputados é o substituto eventual do Presidente da República, logo após o Vice-Presidente.", "logic": "Na linha sucessória constitucional: Vice-Presidente, Presidente da Câmara, Presidente do Senado, Presidente do STF.", "trap": "Cargo de alta relevância institucional."}, {"id": "pl_b6c7", "tag": "2.1 RICD Arts. 25–64", "term": "Subcomissões e Grupos de Trabalho", "verdict": "CERTO", "statement": "As comissões podem constituir subcomissões ou grupos de trabalho para examinar temas específicos, respeitados os limites regimentais.", "logic": "Não substituem a deliberação formal do colegiado principal.", "trap": "Organização interna prevista no RICD."}, {"id": "pl_b6c8", "tag": "2.1 RICD Arts. 25–64", "term": "Maioria e Minoria", "verdict": "ERRADO", "statement": "A Maioria é sempre formada pelo partido do Presidente da República, independentemente do tamanho da bancada na Câmara.", "logic": "No RICD, Maioria e Minoria relacionam-se à composição numérica e ao alinhamento de bancadas/blocos.", "trap": "Não confunda critério regimental com filiação presidencial."}, {"id": "pl_b6c9", "tag": "2.1 RICD Arts. 25–64", "term": "Publicidade das Reuniões de Comissão", "verdict": "CERTO", "statement": "As reuniões das comissões são, em regra, públicas, salvo deliberação em contrário ou hipóteses de sigilo previstas em lei.", "logic": "Transparência e registro taquigráfico/audiovisual são pilares do Cargo 11.", "trap": "Registro e redação dependem da publicidade e fidelidade."}]}, {"id": 7, "origId": 7, "module": "proc_leg", "moduleLabel": "Processo Legislativo", "title": "RICD: Proposições e Tramitação (Arts. 95–145)", "subtitle": "Resolução nº 17/1989 — Apresentação, leitura, urgência e prazos", "icon": "🗂️", "cards": [{"id": "pl_b7c1", "tag": "2.1 RICD Arts. 95–145", "term": "Proposições no RICD", "verdict": "CERTO", "statement": "São consideradas proposições, entre outras, as PECs, os projetos de lei, os projetos de decreto legislativo, os projetos de resolução e os requerimentos.", "logic": "A apresentação inaugura a tramitação regimental.", "trap": "Proposições inadmissíveis são devolvidas ou arquivadas."}, {"id": "pl_b7c2", "tag": "2.1 RICD Arts. 95–145", "term": "Arquivamento ao Fim da Legislatura", "verdict": "CERTO", "statement": "Finda a legislatura, arquivam-se todas as proposições que tenham tramitado no âmbito da Câmara, salvo exceções regimentais e constitucionais.", "logic": "Projetos de iniciativa do Senado, de iniciativa popular e de autoria de deputados com parecer favorável têm regras próprias.", "trap": "Atenção às exceções ao arquivamento."}, {"id": "pl_b7c3", "tag": "2.1 RICD Arts. 95–145", "term": "Distribuição de Matérias", "verdict": "CERTO", "statement": "A distribuição das proposições às comissões é feita pela Presidência, observada a pertinência temática e a competência da CCJ.", "logic": "Matérias financeiras passam também pela CFT (Comissão de Finanças e Tributação).", "trap": "Ordem das comissões impacta o mérito e a admissibilidade."}, {"id": "pl_b7c4", "tag": "2.1 RICD Arts. 95–145", "term": "Urgência Constitucional (Art. 64, CF)", "verdict": "CERTO", "statement": "Solicitada a urgência pelo Presidente da República, a Câmara e o Senado têm até 45 dias cada para manifestar-se, sob pena de sobrestamento da pauta.", "logic": "Não se aplica aos projetos de código.", "trap": "Sobrestamento atinge as demais deliberações legislativas da Casa."}, {"id": "pl_b7c5", "tag": "2.1 RICD Arts. 95–145", "term": "Emendas Parlamentares", "verdict": "CERTO", "statement": "Emenda é a proposição apresentada como acessória de outra, podendo ser supressiva, substitutiva, modificativa, aditiva ou de redação.", "logic": "A classificação regimental orienta a votação e a redação final.", "trap": "Emenda de redação corrige incorreção de linguagem sem alterar o mérito."}, {"id": "pl_b7c6", "tag": "2.1 RICD Arts. 95–145", "term": "Substitutivo", "verdict": "CERTO", "statement": "Substitutivo é a proposição apresentada por deputado ou comissão para substituir outra sobre o mesmo assunto.", "logic": "Tem preferência regimental na votação em relação ao projeto original.", "trap": "Evite confundir substitutivo com emenda aglutinativa."}, {"id": "pl_b7c7", "tag": "2.1 RICD Arts. 95–145", "term": "Prejudicada vs. Retirada", "verdict": "ERRADO", "statement": "O autor pode retirar qualquer proposição a qualquer tempo, mesmo após iniciada a votação em Plenário, sem anuência da Casa.", "logic": "Após iniciada a votação ou atingido certo estágio regimental, a retirada depende de deliberação do Plenário/Mesa.", "trap": "A retirada não é irrestrita em todas as fases."}, {"id": "pl_b7c8", "tag": "2.1 RICD Arts. 95–145", "term": "Prazo de Interstício", "verdict": "CERTO", "statement": "Interstício é o lapso de tempo exigido entre fases de discussão ou votação, podendo ser dispensado por urgência.", "logic": "Garante maturação do debate parlamentar.", "trap": "Regras de urgência flexibilizam prazos."}, {"id": "pl_b7c9", "tag": "2.1 RICD Arts. 95–145", "term": "Redação Final", "verdict": "CERTO", "statement": "A redação final consolida o texto aprovado, corrigindo eventuais impropriedades técnicas ou de concordância sem alterar o conteúdo deliberado.", "logic": "Área de atuação direta do Analista Legislativo – Registro e Redação.", "trap": "Fidelidade ao deliberado é inegociável."}]}, {"id": 8, "origId": 8, "module": "proc_leg", "moduleLabel": "Processo Legislativo", "title": "RICD: Sessões e Votação (Arts. 146–200)", "subtitle": "Resolução nº 17/1989 — Ordem do Dia, encaminhamento e processos", "icon": "🔔", "cards": [{"id": "pl_b8c1", "tag": "2.1 RICD Arts. 146–200", "term": "Sessões da Câmara dos Deputados", "verdict": "CERTO", "statement": "As sessões da Câmara podem ser preparatórias, ordinárias, extraordinárias, solenes e de debates, conforme o RICD.", "logic": "Cada modalidade tem rito e finalidade próprios.", "trap": "Sessões ordinárias estruturam a rotina legislativa."}, {"id": "pl_b8c2", "tag": "2.1 RICD Arts. 146–200", "term": "Ordem do Dia", "verdict": "CERTO", "statement": "A Ordem do Dia é a fase da sessão destinada à discussão e votação das proposições constantes da pauta.", "logic": "A organização da pauta segue critérios regimentais e acordos de lideranças.", "trap": "Quórum de abertura difere do quórum de deliberação."}, {"id": "pl_b8c3", "tag": "2.1 RICD Arts. 146–200", "term": "Encaminhamento de Votação", "verdict": "CERTO", "statement": "Antes de se iniciar a votação, admite-se o encaminhamento de votação por parlamentares, nos limites de tempo do RICD.", "logic": "Permite orientar a bancada e registrar fundamentos.", "trap": "Não reabre a discussão encerrada."}, {"id": "pl_b8c4", "tag": "2.1 RICD Arts. 146–200", "term": "Questão de Ordem", "verdict": "CERTO", "statement": "Questão de ordem é toda dúvida sobre a interpretação do Regimento Interno na sua prática, ou relacionada à Constituição.", "logic": "É resolvida de plano pelo Presidente da Câmara, cabendo recurso ao Plenário.", "trap": "Instrumento de controle procedimental imediato."}, {"id": "pl_b8c5", "tag": "2.1 RICD Arts. 146–200", "term": "Reclamação", "verdict": "CERTO", "statement": "Reclamação é o instrumento pelo qual o Deputado denuncia inobservância de norma regimental não enquadrada como questão de ordem.", "logic": "Acompanha a dinâmica de condução da sessão.", "trap": "Diferencie da questão de ordem quanto ao objeto."}, {"id": "pl_b8c6", "tag": "2.1 RICD Arts. 146–200", "term": "Votação em Globo vs. Destaque", "verdict": "ERRADO", "statement": "Aprovado o requerimento de destaque, a matéria destacada é votada conjuntamente com o texto principal, sem autonomia.", "logic": "O destaque retira o trecho do bloco para votação em separado.", "trap": "Pegadinha frequente sobre técnica de votação."}, {"id": "pl_b8c7", "tag": "2.1 RICD Arts. 146–200", "term": "Abstenção e Quórum", "verdict": "CERTO", "statement": "Na apuração de quórum qualificado (como 3/5 ou maioria absoluta), ausências e abstenções equivalem, na prática, a votos não favoráveis.", "logic": "O cálculo incide sobre o total de membros da Casa, não apenas sobre os presentes votantes.", "trap": "Fórmula matemática clássica do Cebraspe."}, {"id": "pl_b8c8", "tag": "2.1 RICD Arts. 146–200", "term": "Registro de Votos e Taquigrafia", "verdict": "CERTO", "statement": "O registro fiel das deliberações, debates e votações integra a função institucional de registro e redação parlamentar.", "logic": "A precisão documental assegura segurança jurídica e transparência.", "trap": "Alinhamento direto com o Cargo 11."}, {"id": "pl_b8c9", "tag": "2.1 RICD Arts. 146–200", "term": "Suspensão e Encerramento de Sessão", "verdict": "CERTO", "statement": "A sessão pode ser suspensa ou encerrada por falta de quórum, tumulto grave ou esgotamento da pauta, nos termos do RICD.", "logic": "Atos da Presidência ficam consignados em ata/registro.", "trap": "Atenção aos efeitos sobre prazos."}]}, {"id": 9, "origId": 9, "module": "proc_leg", "moduleLabel": "Processo Legislativo", "title": "Regimento Comum: Sessões Conjuntas (Arts. 1–35)", "subtitle": "Resolução nº 1/1970-CN — Presidência, quorum e ordem dos trabalhos", "icon": "🤝", "cards": [{"id": "pl_b9c1", "tag": "3.1 RCCN Arts. 1–35", "term": "Presidência das Sessões Conjuntas", "verdict": "CERTO", "statement": "Nos termos do Regimento Comum (Res. 1/1970-CN), as sessões conjuntas do Congresso Nacional são presididas pelo Presidente do Senado Federal.", "logic": "Na ausência, observa-se a ordem regimental da Mesa do Congresso.", "trap": "Regra básica de abertura de provas sobre o RCCN."}, {"id": "pl_b9c2", "tag": "3.1 RCCN Arts. 1–35", "term": "Quórum de Abertura de Sessão Conjunta", "verdict": "CERTO", "statement": "A abertura de sessão conjunta exige a presença do quórum regimental previsto na Resolução nº 1/1970-CN.", "logic": "Sem quórum, não se instalam os trabalhos deliberativos.", "trap": "Diferencie quórum de abertura de quórum de aprovação."}, {"id": "pl_b9c3", "tag": "3.1 RCCN Arts. 1–35", "term": "Comissão Mista no RCCN", "verdict": "CERTO", "statement": "As comissões mistas são constituídas por deputados e senadores, respeitada a proporcionalidade partidária.", "logic": "Emitem pareceres sobre matérias de competência conjunta.", "trap": "Relatoria alterna-se conforme regras regimentais."}, {"id": "pl_b9c4", "tag": "3.1 RCCN Arts. 1–35", "term": "Comunicação de Veto ao Congresso", "verdict": "CERTO", "statement": "Recebido o veto, o Presidente do Senado convocará sessão conjunta para sua apreciação, observados os prazos constitucionais.", "logic": "O Regimento Comum disciplina a distribuição e o parecer da comissão mista.", "trap": "Atenção ao cômputo dos prazos."}, {"id": "pl_b9c5", "tag": "3.1 RCCN Arts. 1–35", "term": "Tramitação de PEC em Sessão Conjunta", "verdict": "ERRADO", "statement": "Propostas de Emenda à Constituição são sempre votadas em sessão conjunta única do Congresso Nacional, sem turnos separados na Câmara e no Senado.", "logic": "CF, art. 60, § 2º: discussão e votação em cada Casa do Congresso Nacional, em dois turnos.", "trap": "Erro clássico de mistura entre RCCN e rito de PEC."}, {"id": "pl_b9c6", "tag": "3.1 RCCN Arts. 1–35", "term": "Parecer Oral em Sessão Conjunta", "verdict": "CERTO", "statement": "Em hipóteses regimentais de urgência ou esgotamento de prazo, o RCCN admite designação de relator para proferir parecer oral.", "logic": "Agiliza a deliberação quando o prazo constitucional está iminente.", "trap": "Verifique sempre os requisitos de admissibilidade."}, {"id": "pl_b9c7", "tag": "3.1 RCCN Arts. 1–35", "term": "Ordem dos Trabalhos Conjuntos", "verdict": "CERTO", "statement": "A pauta das sessões conjuntas obedece à precedência fixada no Regimento Comum e na Constituição.", "logic": "Matérias com prazo fatal (como vetos e créditos/orçamento) têm prioridade.", "trap": "Precedência normativa é cobrada em questões objetivas."}, {"id": "pl_b9c8", "tag": "3.1 RCCN Arts. 1–35", "term": "Votação Nominal no Congresso", "verdict": "CERTO", "statement": "A votação nominal em sessão conjunta registra o posicionamento de deputados e senadores para apuração em separado.", "logic": "Garante rastreabilidade e transparência do processo legislativo.", "trap": "Compatível com o sistema eletrônico de votação."}, {"id": "pl_b9c9", "tag": "3.1 RCCN Arts. 1–35", "term": "Aplicação Subsidiária do RICD/RISF", "verdict": "CERTO", "statement": "Nos casos omissos no Regimento Comum, aplicam-se subsidiariamente as normas dos Regimentos Internos da Câmara e do Senado.", "logic": "Técnica de integração normativa prevista na prática legislativa.", "trap": "Evite respostas absolutas que neguem subsidiariedade."}]}, {"id": 10, "origId": 10, "module": "proc_leg", "moduleLabel": "Processo Legislativo", "title": "Regimento Comum: Veto, PEC e MP (Arts. 36–71)", "subtitle": "Resolução nº 1/1970-CN — Prazos, comissões mistas e deliberação", "icon": "🎯", "cards": [{"id": "pl_b10c1", "tag": "3.1 RCCN Arts. 36–71", "term": "Prazo de Apreciação de Veto", "verdict": "CERTO", "statement": "Esgotado sem deliberação o prazo de 30 dias contados do recebimento do veto, este será colocado na ordem do dia da sessão imediata, sobrestadas as demais proposições.", "logic": "CF, art. 66, § 6º: sobrestamento até a votação final.", "trap": "Exceção: recesso parlamentar suspende/afeta o curso conforme a CF."}, {"id": "pl_b10c2", "tag": "3.1 RCCN Arts. 36–71", "term": "Comissão Mista de Veto", "verdict": "CERTO", "statement": "O Regimento Comum prevê a constituição de comissão mista para examinar o veto e emitir parecer no prazo regimental.", "logic": "A comissão pode opinar pela manutenção ou rejeição.", "trap": "O Plenário conjunto não fica vinculado ao parecer."}, {"id": "pl_b10c3", "tag": "3.1 RCCN Arts. 36–71", "term": "Créditos Adicionais e Orçamento", "verdict": "CERTO", "statement": "Projetos de lei do plano plurianual, diretrizes orçamentárias, orçamento anual e créditos adicionais são apreciados por comissão mista na forma do RCCN.", "logic": "Tramitação conjunta com regras próprias de emendas e prazos.", "trap": "Tema recorrente em concursos do Congresso Nacional."}, {"id": "pl_b10c4", "tag": "3.1 RCCN Arts. 36–71", "term": "Destaque em Sessão Conjunta", "verdict": "CERTO", "statement": "Em matérias de tramitação conjunta, requerimentos de destaque seguem requisitos de autoria e prazo definidos no RCCN.", "logic": "Permitem análise segmentada de dispositivos.", "trap": "Atenção ao momento regimental de apresentação."}, {"id": "pl_b10c5", "tag": "3.1 RCCN Arts. 36–71", "term": "Decurso de Prazo de MP", "verdict": "ERRADO", "statement": "O esgotamento do prazo de tramitação de medida provisória sem votação transforma automaticamente o texto em lei ordinária.", "logic": "Sem conversão em lei no prazo constitucional, a MP perde eficácia desde a edição (ressalvada disciplina de relações jurídicas).", "trap": "Conversão exige deliberação expressa do Congresso."}, {"id": "pl_b10c6", "tag": "3.1 RCCN Arts. 36–71", "term": "Eficácia de Atos da Mesa do CN", "verdict": "CERTO", "statement": "Os atos da Mesa do Congresso Nacional são publicados e integram o acervo oficial de registro legislativo.", "logic": "A precisão na redação e numeração é essencial para o Cargo 11.", "trap": "Controle formal e documental."}, {"id": "pl_b10c7", "tag": "3.1 RCCN Arts. 36–71", "term": "Rejeição de Veto e Promulgação", "verdict": "CERTO", "statement": "Rejeitado o veto, a matéria é enviada para promulgação; se o Presidente não o fizer em 48 horas, o Presidente do Senado o promulgará.", "logic": "Regra de fechamento do ciclo legislativo.", "trap": "Cuidado com prazos em dias corridos vs. horas."}, {"id": "pl_b10c8", "tag": "3.1 RCCN Arts. 36–71", "term": "Revisão Final Cebraspe: Quórum de PEC", "verdict": "CERTO", "statement": "A aprovação de PEC exige 3/5 dos votos dos membros de cada Casa, em dois turnos, não se admitindo voto por procuração.", "logic": "Quórum qualificado e indelegável.", "trap": "Cláusula de revisão recorrente."}, {"id": "pl_b10c9", "tag": "3.1 RCCN Arts. 36–71", "term": "Revisão Final Cebraspe: Registro e Redação", "verdict": "CERTO", "statement": "No Cargo 11, a articulação entre processo legislativo, RICD e RCCN exige atenção a prazos, quóruns, competências e literalidade normativa.", "logic": "Use o Modo Revisão Rápida para consolidar os itens marcados como Reforçar.", "trap": "Foco, método e revisão constante."}]}, {"id": 11, "origId": 1, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Expressões Idiomáticas I", "subtitle": "Idioms essenciais de prova • verso tradução", "icon": "💬", "cards": [{"id": "en_b1c1", "tag": "Idioms • Expressões", "term": "Break a leg", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Break a leg\" (usada antes de apresentações ou provas).", "logic": "Boa sorte! (Sentido figurado; literalmente seria 'quebre uma perna'). Ex.: You've studied hard — break a leg tomorrow!", "trap": "Cebraspe cobra interpretação figurada: nunca traduza literalmente em contextos de incentivo."}, {"id": "en_b1c2", "tag": "Idioms • Expressões", "term": "Bite the bullet", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Bite the bullet\".", "logic": "Encarar uma situação difícil com coragem; 'engolir o sapo' e resolver algo inevitável.", "trap": "Não tem relação com violência física; indica resiliência diante de decisão desagradável."}, {"id": "en_b1c3", "tag": "Idioms • Expressões", "term": "Hit the nail on the head", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Hit the nail on the head\".", "logic": "Acertar em cheio; ir direto ao ponto exato da questão.", "trap": "Frequente em textos argumentativos para validar o diagnóstico de um problema."}, {"id": "en_b1c4", "tag": "Idioms • Expressões", "term": "Once in a blue moon", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Once in a blue moon\".", "logic": "Muito raramente; 'uma vez na vida e outra na morte'.", "trap": "Equivale a 'rarely' ou 'seldom', e não a um evento mensal regular."}, {"id": "en_b1c5", "tag": "Idioms • Expressões", "term": "Under the weather", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Under the weather\".", "logic": "Sentindo-se indisposto(a), doente ou desanimado(a).", "trap": "Não significa apenas 'sob mau tempo' meteorológico."}, {"id": "en_b1c6", "tag": "Idioms • Expressões", "term": "Cost an arm and a leg", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Cost an arm and a leg\".", "logic": "Custar os olhos da cara; ser extremamente caro.", "trap": "Pode ser substituído em reescrita por 'be exorbitantly expensive'."}, {"id": "en_b1c7", "tag": "Idioms • Expressões", "term": "Cut corners", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Cut corners\".", "logic": "Cortar custos ou etapas de forma inadequada; fazer algo malfeito para economizar tempo ou dinheiro.", "trap": "Em relatórios públicos, conota negligência ou queda de qualidade."}, {"id": "en_b1c8", "tag": "Idioms • Expressões", "term": "Spill the beans", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Spill the beans\".", "logic": "Contar o segredo; dar com a língua nos dentes.", "trap": "Equivale a 'reveal confidential information'."}, {"id": "en_b1c9", "tag": "Idioms • Expressões", "term": "Piece of cake", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Piece of cake\".", "logic": "Moleza; algo muito fácil de fazer.", "trap": "Sinônimo funcional de 'effortless' ou 'very easy'."}]}, {"id": 12, "origId": 2, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Expressões Idiomáticas II", "subtitle": "Idioms de contexto institucional e debate", "icon": "🎭", "cards": [{"id": "en_b2c1", "tag": "Idioms • Debate", "term": "Elephant in the room", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"The elephant in the room\".", "logic": "Um problema óbvio e importante que todos evitam mencionar ou discutir.", "trap": "Muito comum em editoriais sobre política pública e orçamento."}, {"id": "en_b2c2", "tag": "Idioms • Debate", "term": "Beat around the bush", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Beat around the bush\".", "logic": "Enrolar; fazer rodeios sem ir direto ao assunto.", "trap": "O oposto é 'get straight to the point'."}, {"id": "en_b2c3", "tag": "Idioms • Debate", "term": "Call it a day", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Call it a day\".", "logic": "Encerrar o expediente; dar por encerrada a atividade do dia.", "trap": "Não significa apenas 'fazer um telefonema'."}, {"id": "en_b2c4", "tag": "Idioms • Debate", "term": "Get out of hand", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Get out of hand\".", "logic": "Sair do controle; tornar-se incontrolável.", "trap": "Equivale a 'become uncontrollable'."}, {"id": "en_b2c5", "tag": "Idioms • Debate", "term": "On the same page", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Be on the same page\".", "logic": "Estar alinhado(a); ter o mesmo entendimento ou objetivo.", "trap": "Frequente em inglês corporativo e diplomático."}, {"id": "en_b2c6", "tag": "Idioms • Debate", "term": "Burn the midnight oil", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Burn the midnight oil\".", "logic": "Estudar ou trabalhar até tarde da noite.", "trap": "Relacionado a esforço intenso e dedicação prolongada."}, {"id": "en_b2c7", "tag": "Idioms • Debate", "term": "Blessing in disguise", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"A blessing in disguise\".", "logic": "Um mal que vem para bem; algo ruim no início que se revela positivo depois.", "trap": "Não é uma 'bênção disfarçada' no sentido de enganação."}, {"id": "en_b2c8", "tag": "Idioms • Debate", "term": "Turn a blind eye", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Turn a blind eye to something\".", "logic": "Fazer vista grossa; ignorar propositalmente um erro ou infração.", "trap": "Indica omissão deliberada diante de irregularidade."}, {"id": "en_b2c9", "tag": "Idioms • Debate", "term": "Add fuel to the fire", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Add fuel to the fire\".", "logic": "Colocar lenha na fogueira; agravar uma situação ou conflito já existente.", "trap": "Sinônimo: 'exacerbate the conflict'."}]}, {"id": 13, "origId": 3, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Expressões Idiomáticas III", "subtitle": "Idioms avançados • leitura crítica", "icon": "🔥", "cards": [{"id": "en_b3c1", "tag": "Idioms • Avançado", "term": "Tip of the iceberg", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"The tip of the iceberg\".", "logic": "A ponta do iceberg; apenas a pequena parte visível de um problema muito maior.", "trap": "Sugere que há aspectos ocultos e mais graves."}, {"id": "en_b3c2", "tag": "Idioms • Avançado", "term": "Read between the lines", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Read between the lines\".", "logic": "Ler nas entrelinhas; perceber o significado implícito.", "trap": "Habilidade diretamente cobrada no item 1 do edital."}, {"id": "en_b3c3", "tag": "Idioms • Avançado", "term": "Silver lining", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Every cloud has a silver lining\".", "logic": "Há sempre um lado positivo mesmo nas situações mais difíceis.", "trap": "Conota otimismo moderado ou benefício oculto."}, {"id": "en_b3c4", "tag": "Idioms • Avançado", "term": "Take with a grain of salt", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Take it with a grain of salt\".", "logic": "Receber uma informação com cautela ou ceticismo; não acreditar cegamente.", "trap": "Essencial para identificar a postura crítica do autor."}, {"id": "en_b3c5", "tag": "Idioms • Avançado", "term": "Leave no stone unturned", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Leave no stone unturned\".", "logic": "Não deixar pedra sobre pedra; fazer todo o possível para investigar ou resolver algo.", "trap": "Indica investigação exaustiva e rigorosa."}, {"id": "en_b3c6", "tag": "Idioms • Avançado", "term": "Pull someone's leg", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Pull someone's leg\".", "logic": "Brincar com alguém; pregar uma peça de forma bem-humorada.", "trap": "Não tem conotação de agressão."}, {"id": "en_b3c7", "tag": "Idioms • Avançado", "term": "Once and for all", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Once and for all\".", "logic": "De uma vez por todas; definitivamente.", "trap": "Equivale a 'permanently' ou 'conclusively'."}, {"id": "en_b3c8", "tag": "Idioms • Avançado", "term": "In the long run", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"In the long run\".", "logic": "A longo prazo; com o passar do tempo.", "trap": "Contrasta com 'in the short term'."}, {"id": "en_b3c9", "tag": "Idioms • Avançado", "term": "By and large", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"By and large\".", "logic": "No geral; de modo geral; em termos gerais.", "trap": "Equivale a 'on the whole' ou 'generally speaking'."}, {"id": "en_b3c10", "tag": "Idioms • Avançado", "term": "Food for thought", "verdict": "TRADUÇÃO", "statement": "Expressão em inglês: \"Food for thought\".", "logic": "Algo para se refletir; motivo de reflexão.", "trap": "Nada a ver com alimentação física."}]}, {"id": 14, "origId": 4, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Verbos e Uso I (Phrasal Verbs)", "subtitle": "Verbos frasais de alta frequência", "icon": "⚡", "cards": [{"id": "en_b4c1", "tag": "Verbos • Phrasal", "term": "Carry out", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Carry out\" (ex.: carry out a reform / research).", "logic": "Realizar, executar, conduzir (uma reforma, pesquisa, tarefa).", "trap": "Não significa apenas 'carregar para fora'."}, {"id": "en_b4c2", "tag": "Verbos • Phrasal", "term": "Bring about", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Bring about\" (ex.: bring about change).", "logic": "Causar, provocar, acarretar (uma mudança).", "trap": "Sinônimo: 'cause' ou 'lead to'."}, {"id": "en_b4c3", "tag": "Verbos • Phrasal", "term": "Put off", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Put off\" (ex.: put off the vote).", "logic": "Adiar, postergar.", "trap": "Equivale a 'postpone'. Cuidado para não confundir com 'put out' (apagar)."}, {"id": "en_b4c4", "tag": "Verbos • Phrasal", "term": "Turn down", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Turn down\" (ex.: turn down an offer).", "logic": "Recusar, rejeitar (ou reduzir o volume).", "trap": "No contexto de propostas e emendas, significa rejeitar."}, {"id": "en_b4c5", "tag": "Verbos • Phrasal", "term": "Come across", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Come across\" (ex.: come across an old document).", "logic": "Encontrar por acaso; deparar-se com.", "trap": "Também pode significar 'transmitir uma impressão'."}, {"id": "en_b4c6", "tag": "Verbos • Phrasal", "term": "Look into", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Look into\" (ex.: look into the matter).", "logic": "Investigar, examinar, apurar.", "trap": "Sinônimo direto de 'investigate'."}, {"id": "en_b4c7", "tag": "Verbos • Phrasal", "term": "Point out", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Point out\" (ex.: critics point out that...).", "logic": "Apontar, ressaltar, destacar, assinalar.", "trap": "Muito usado para introduzir argumentos ou críticas."}, {"id": "en_b4c8", "tag": "Verbos • Phrasal", "term": "Set up", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Set up\" (ex.: set up a committee).", "logic": "Criar, estabelecer, instituir, configurar.", "trap": "Equivale a 'establish'."}, {"id": "en_b4c9", "tag": "Verbos • Phrasal", "term": "Give up", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Give up\" (ex.: give up the plan).", "logic": "Desistir, abandonar, abrir mão.", "trap": "Oposto de 'carry on' (continuar)."}]}, {"id": 15, "origId": 5, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Verbos e Uso II (Phrasal Verbs)", "subtitle": "Verbos de transformação, análise e resultado", "icon": "🔧", "cards": [{"id": "en_b5c1", "tag": "Verbos • Phrasal", "term": "Account for", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Account for\" (ex.: tourism accounts for 10% of GDP).", "logic": "Representar, responder por; explicar a razão de algo.", "trap": "Frequente em textos econômicos e estatísticos."}, {"id": "en_b5c2", "tag": "Verbos • Phrasal", "term": "Rule out", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Rule out\" (ex.: rule out a possibility).", "logic": "Descartar, excluir (uma hipótese ou possibilidade).", "trap": "Equivale a 'exclude' ou 'dismiss'."}, {"id": "en_b5c3", "tag": "Verbos • Phrasal", "term": "Phase out", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Phase out\" (ex.: phase out fossil fuels).", "logic": "Eliminar ou desativar gradualmente.", "trap": "Indica transição progressiva, não corte abrupto."}, {"id": "en_b5c4", "tag": "Verbos • Phrasal", "term": "Step down", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Step down\" (ex.: the minister stepped down).", "logic": "Renunciar, deixar o cargo.", "trap": "Sinônimo: 'resign'."}, {"id": "en_b5c5", "tag": "Verbos • Phrasal", "term": "Back up", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Back up\" (ex.: back up a claim with data).", "logic": "Apoiar, sustentar, comprovar (ou fazer cópia de segurança).", "trap": "Em redação acadêmica, significa fundamentar."}, {"id": "en_b5c6", "tag": "Verbos • Phrasal", "term": "Run out of", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Run out of\" (ex.: run out of funds).", "logic": "Ficar sem; esgotar (um recurso ou prazo).", "trap": "Não tem relação com correr fisicamente."}, {"id": "en_b5c7", "tag": "Verbos • Phrasal", "term": "Make up for", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Make up for\" (ex.: make up for the delay).", "logic": "Compensar, suprir (um atraso ou falha).", "trap": "Sinônimo: 'compensate for'."}, {"id": "en_b5c8", "tag": "Verbos • Phrasal", "term": "End up", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"End up\" (ex.: ended up approving the bill).", "logic": "Acabar (fazendo algo); resultar em.", "trap": "Seguidos de verbo com -ing."}, {"id": "en_b5c9", "tag": "Verbos • Phrasal", "term": "Take over", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Take over\" (ex.: take over the leadership).", "logic": "Assumir o controle, substituir na liderança.", "trap": "Diferente de 'take off' (decolar/disparar)."}]}, {"id": 16, "origId": 6, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Verbos Formais & Falsos Cognatos", "subtitle": "Vocabulário jurídico, legislativo e armadilhas", "icon": "⚖️", "cards": [{"id": "en_b6c1", "tag": "Verbos • Formais", "term": "Enact", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Enact\" (ex.: enact a law).", "logic": "Promulgar, decretar, sancionar (uma lei).", "trap": "Sinônimo de 'pass into law'."}, {"id": "en_b6c2", "tag": "Verbos • Formais", "term": "Repeal", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Repeal\" (ex.: repeal a statute).", "logic": "Revogar, anular oficialmente (uma lei).", "trap": "Não confundir com 'appeal' (recorrer)."}, {"id": "en_b6c3", "tag": "Verbos • Formais", "term": "Amend", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Amend\" (ex.: amend the constitution).", "logic": "Emendar, alterar formalmente (um texto legal).", "trap": "Substantivo: 'amendment' (emenda)."}, {"id": "en_b6c4", "tag": "Verbos • Formais", "term": "Uphold", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Uphold\" (ex.: uphold a ruling).", "logic": "Manter, confirmar, defender (uma decisão ou princípio).", "trap": "Oposto de 'overturn' (derrubar/reverter)."}, {"id": "en_b6c5", "tag": "Verbos • Formais", "term": "Pretend (Falso Cognato)", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Pretend\" (ex.: he pretended to agree).", "logic": "Fingir.", "trap": "NÃO é 'pretender' (que em inglês é 'intend')."}, {"id": "en_b6c6", "tag": "Verbos • Formais", "term": "Push vs. Pull", "verdict": "TRADUÇÃO", "statement": "Verbos: \"Push\" e \"Pull\".", "logic": "Push = empurrar / pressionar. Pull = puxar.", "trap": "Clássico erro de leitura rápida."}, {"id": "en_b6c7", "tag": "Verbos • Formais", "term": "Assess", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Assess\" (ex.: assess the impact).", "logic": "Avaliar, estimar.", "trap": "NÃO é 'acessar' (que é 'access')."}, {"id": "en_b6c8", "tag": "Verbos • Formais", "term": "Enhance", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Enhance\" (ex.: enhance transparency).", "logic": "Aprimorar, melhorar, fortalecer.", "trap": "Muito usado em textos sobre governança."}, {"id": "en_b6c9", "tag": "Verbos • Formais", "term": "Foster", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Foster\" (ex.: foster cooperation).", "logic": "Fomentar, promover, incentivar.", "trap": "Sinônimo: 'promote' ou 'encourage'."}, {"id": "en_b6c10", "tag": "Verbos • Formais", "term": "Yield", "verdict": "TRADUÇÃO", "statement": "Verbo em inglês: \"Yield\" (ex.: yield results / yield the floor).", "logic": "Produzir, gerar (resultados) / ceder (a palavra, a passagem).", "trap": "Em parlamento, 'yield the floor' = ceder a palavra."}]}, {"id": 17, "origId": 7, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Conectivos e Sinônimos I", "subtitle": "Contraste, concessão e oposição", "icon": "🔗", "cards": [{"id": "en_b7c1", "tag": "Conectivos • Contraste", "term": "However / Nevertheless", "verdict": "TRADUÇÃO", "statement": "Conectivos: \"However\", \"Nevertheless\", \"Nonetheless\".", "logic": "No entanto, contudo, todavia, entretanto.", "trap": "Sinônimos diretos usados para reescrita no Cebraspe."}, {"id": "en_b7c2", "tag": "Conectivos • Contraste", "term": "Although / Even though", "verdict": "TRADUÇÃO", "statement": "Conectivos: \"Although\", \"Though\", \"Even though\".", "logic": "Embora, apesar de que, mesmo que.", "trap": "São seguidos por oração (sujeito + verbo)."}, {"id": "en_b7c3", "tag": "Conectivos • Contraste", "term": "Despite / In spite of", "verdict": "TRADUÇÃO", "statement": "Conectivos: \"Despite\", \"In spite of\".", "logic": "Apesar de, a despeito de.", "trap": "Seguidos de substantivo ou verbo com -ing (nunca 'despite of'!)."}, {"id": "en_b7c4", "tag": "Conectivos • Contraste", "term": "Whereas / While", "verdict": "TRADUÇÃO", "statement": "Conectivos: \"Whereas\", \"While\".", "logic": "Enquanto que, ao passo que (ideia de contraste).", "trap": "'While' pode indicar tempo ou contraste conforme o contexto."}, {"id": "en_b7c5", "tag": "Conectivos • Contraste", "term": "Albeit", "verdict": "TRADUÇÃO", "statement": "Conectivo formal: \"Albeit\".", "logic": "Embora, ainda que (concessivo).", "trap": "Usado com adjetivos ou expressões curtas: 'a useful, albeit costly, policy'."}, {"id": "en_b7c6", "tag": "Conectivos • Contraste", "term": "Yet", "verdict": "TRADUÇÃO", "statement": "Conectivo: \"Yet\" (no início de oração ou entre vírgulas).", "logic": "Contudo, porém, ainda assim.", "trap": "Diferente de 'yet' no final de frases negativas ('ainda')."}, {"id": "en_b7c7", "tag": "Conectivos • Contraste", "term": "On the other hand", "verdict": "TRADUÇÃO", "statement": "Conectivo: \"On the other hand\".", "logic": "Por outro lado.", "trap": "Introduz perspectiva oposta ou complementar."}, {"id": "en_b7c8", "tag": "Conectivos • Contraste", "term": "Unlike", "verdict": "TRADUÇÃO", "statement": "Conectivo: \"Unlike\".", "logic": "Diferentemente de, ao contrário de.", "trap": "Não tem nada a ver com 'não gostar'."}, {"id": "en_b7c9", "tag": "Conectivos • Contraste", "term": "Conversely", "verdict": "TRADUÇÃO", "statement": "Conectivo: \"Conversely\".", "logic": "Inversamente, por outro lado, ao contrário.", "trap": "Muito usado em comparações técnicas."}]}, {"id": 18, "origId": 8, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Conectivos e Sinônimos II", "subtitle": "Causa, consequência, adição e condição", "icon": "🧩", "cards": [{"id": "en_b8c1", "tag": "Conectivos • Consequência", "term": "Therefore / Thus / Hence", "verdict": "TRADUÇÃO", "statement": "Conectivos: \"Therefore\", \"Thus\", \"Hence\", \"Consequently\".", "logic": "Portanto, logo, assim, consequentemente.", "trap": "Todos expressam conclusão ou resultado."}, {"id": "en_b8c2", "tag": "Conectivos • Causa", "term": "Because of / Due to / Owing to", "verdict": "TRADUÇÃO", "statement": "Conectivos: \"Due to\", \"Owing to\", \"Because of\".", "logic": "Devido a, por causa de, em razão de.", "trap": "Exigem sintagma nominal (substantivo)."}, {"id": "en_b8c3", "tag": "Conectivos • Causa", "term": "Since / As / Given that", "verdict": "TRADUÇÃO", "statement": "Conectivos: \"Since\", \"As\", \"Given that\".", "logic": "Já que, visto que, uma vez que.", "trap": "'Since' e 'as' mudam de sentido dependendo do tempo verbal."}, {"id": "en_b8c4", "tag": "Conectivos • Adição", "term": "Furthermore / Moreover", "verdict": "TRADUÇÃO", "statement": "Conectivos: \"Furthermore\", \"Moreover\", \"In addition\".", "logic": "Além disso, ademais, outrossim.", "trap": "Reforçam a mesma direção argumentativa."}, {"id": "en_b8c5", "tag": "Conectivos • Adição", "term": "As well as / Besides", "verdict": "TRADUÇÃO", "statement": "Conectivos: \"As well as\", \"Besides\".", "logic": "Bem como, além de.", "trap": "Cuidado: 'beside' (sem s) = ao lado de."}, {"id": "en_b8c6", "tag": "Conectivos • Condição", "term": "Unless", "verdict": "TRADUÇÃO", "statement": "Conectivo: \"Unless\".", "logic": "A menos que, salvo se (= if not).", "trap": "Nunca usar negação redundante logo após 'unless'."}, {"id": "en_b8c7", "tag": "Conectivos • Condição", "term": "Provided that / As long as", "verdict": "TRADUÇÃO", "statement": "Conectivos: \"Provided that\", \"As long as\".", "logic": "Contanto que, desde que.", "trap": "Expressam condição necessária."}, {"id": "en_b8c8", "tag": "Conectivos • Finalidade", "term": "In order to / So as to", "verdict": "TRADUÇÃO", "statement": "Conectivos: \"In order to\", \"So as to\".", "logic": "A fim de, para (expressam propósito).", "trap": "Equivalem a 'to' no infinitivo de finalidade."}, {"id": "en_b8c9", "tag": "Conectivos • Exemplo", "term": "Namely / That is", "verdict": "TRADUÇÃO", "statement": "Conectivos: \"Namely\", \"That is (i.e.)\".", "logic": "A saber, isto é, ou seja.", "trap": "Não confundir 'i.e.' (isto é) com 'e.g.' (por exemplo)."}, {"id": "en_b8c10", "tag": "Conectivos • Ênfase", "term": "Indeed / In fact", "verdict": "TRADUÇÃO", "statement": "Conectivos: \"Indeed\", \"In fact\".", "logic": "De fato, na verdade, realmente.", "trap": "Reforçam ou especificam afirmação anterior."}]}, {"id": 19, "origId": 9, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Conectivos: Uso na Frase I", "subtitle": "Aplicação prática em contexto • verso tradução", "icon": "📝", "cards": [{"id": "en_b9c1", "tag": "Uso na Frase", "term": "Although + oração", "verdict": "TRADUÇÃO", "statement": "\"Although the budget was tight, the project succeeded.\"", "logic": "Embora o orçamento estivesse apertado, o projeto foi bem-sucedido.", "trap": "Trocar 'although' por 'because' inverte completamente a lógica."}, {"id": "en_b9c2", "tag": "Uso na Frase", "term": "Despite + substantivo", "verdict": "TRADUÇÃO", "statement": "\"Despite the heavy criticism, the bill passed.\"", "logic": "Apesar das fortes críticas, o projeto de lei foi aprovado.", "trap": "Equivale a 'In spite of the heavy criticism'."}, {"id": "en_b9c3", "tag": "Uso na Frase", "term": "Therefore (conclusão)", "verdict": "TRADUÇÃO", "statement": "\"Inflation dropped; therefore, interest rates were cut.\"", "logic": "A inflação caiu; portanto, as taxas de juros foram reduzidas.", "trap": "Mantém relação de causa -> consequência."}, {"id": "en_b9c4", "tag": "Uso na Frase", "term": "Unless (condição)", "verdict": "TRADUÇÃO", "statement": "\"The session will close unless a quorum is reached.\"", "logic": "A sessão será encerrada a menos que se alcance o quórum.", "trap": "Significa 'if a quorum is NOT reached'."}, {"id": "en_b9c5", "tag": "Uso na Frase", "term": "Whereas (contraste)", "verdict": "TRADUÇÃO", "statement": "\"Solar energy expanded, whereas coal declined.\"", "logic": "A energia solar se expandiu, ao passo que o carvão diminuiu.", "trap": "Estabelece contraste direto entre duas tendências."}, {"id": "en_b9c6", "tag": "Uso na Frase", "term": "Moreover (adição)", "verdict": "TRADUÇÃO", "statement": "\"The policy is fair; moreover, it is affordable.\"", "logic": "A política é justa; além disso, é economicamente viável.", "trap": "Soma argumentos favoráveis."}, {"id": "en_b9c7", "tag": "Uso na Frase", "term": "Due to (causa)", "verdict": "TRADUÇÃO", "statement": "\"The vote was postponed due to technical issues.\"", "logic": "A votação foi adiada devido a problemas técnicos.", "trap": "Pode ser substituído por 'owing to'."}, {"id": "en_b9c8", "tag": "Uso na Frase", "term": "However (oposição)", "verdict": "TRADUÇÃO", "statement": "\"He agreed with the premise. However, he rejected the method.\"", "logic": "Ele concordou com a premissa. No entanto, rejeitou o método.", "trap": "Sinaliza quebra de expectativa."}, {"id": "en_b9c9", "tag": "Uso na Frase", "term": "So that (finalidade)", "verdict": "TRADUÇÃO", "statement": "\"Records are public so that citizens can verify them.\"", "logic": "Os registros são públicos para que os cidadãos possam verificá-los.", "trap": "Expressa objetivo institucional."}]}, {"id": 20, "origId": 10, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Conectivos: Uso na Frase II", "subtitle": "Estruturas correlativas e formais", "icon": "🎯", "cards": [{"id": "en_b10c1", "tag": "Uso na Frase", "term": "Not only... but also", "verdict": "TRADUÇÃO", "statement": "\"The report is not only accurate but also concise.\"", "logic": "O relatório é não apenas preciso, mas também conciso.", "trap": "Estrutura correlativa de adição enfática."}, {"id": "en_b10c2", "tag": "Uso na Frase", "term": "Either... or", "verdict": "TRADUÇÃO", "statement": "\"We must either amend the clause or reject the bill.\"", "logic": "Devemos ou emendar a cláusula ou rejeitar o projeto.", "trap": "Expressa alternância / escolha exclusiva."}, {"id": "en_b10c3", "tag": "Uso na Frase", "term": "Neither... nor", "verdict": "TRADUÇÃO", "statement": "\"Neither the Senate nor the House approved the text.\"", "logic": "Nem o Senado nem a Câmara aprovaram o texto.", "trap": "Negação dupla proibida: já nega ambos os sujeitos."}, {"id": "en_b10c4", "tag": "Uso na Frase", "term": "Provided that", "verdict": "TRADUÇÃO", "statement": "\"The aid will continue provided that targets are met.\"", "logic": "O auxílio continuará desde que as metas sejam cumpridas.", "trap": "Condicional formal."}, {"id": "en_b10c5", "tag": "Uso na Frase", "term": "In case", "verdict": "TRADUÇÃO", "statement": "\"Keep a backup file in case the system fails.\"", "logic": "Mantenha um arquivo de backup caso o sistema falhe.", "trap": "Expressa precaução preventiva."}, {"id": "en_b10c6", "tag": "Uso na Frase", "term": "Even if", "verdict": "TRADUÇÃO", "statement": "\"Even if it rains, the event will proceed.\"", "logic": "Mesmo que chova, o evento seguirá em frente.", "trap": "Diferente de 'even though' (fato real). 'Even if' = hipótese."}, {"id": "en_b10c7", "tag": "Uso na Frase", "term": "Otherwise", "verdict": "TRADUÇÃO", "statement": "\"Submit the form on time; otherwise, it will be void.\"", "logic": "Envie o formulário no prazo; caso contrário, será nulo.", "trap": "Equivale a 'if not'."}, {"id": "en_b10c8", "tag": "Uso na Frase", "term": "Nonetheless", "verdict": "TRADUÇÃO", "statement": "\"The risks are high; nonetheless, the reform is urgent.\"", "logic": "Os riscos são altos; mesmo assim, a reforma é urgente.", "trap": "Sinônimo de 'nevertheless'."}, {"id": "en_b10c9", "tag": "Uso na Frase", "term": "Accordingly", "verdict": "TRADUÇÃO", "statement": "\"The rules changed; citizens acted accordingly.\"", "logic": "As regras mudaram; os cidadãos agiram de acordo / em conformidade.", "trap": "Indica adequação lógica a uma norma ou fato."}, {"id": "en_b10c10", "tag": "Uso na Frase", "term": "Rather than", "verdict": "TRADUÇÃO", "statement": "\"They chose dialogue rather than confrontation.\"", "logic": "Eles escolheram o diálogo em vez do confronto.", "trap": "Expressa preferência entre duas opções."}]}, {"id": 21, "origId": 11, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Compreensão: Vocabulário e Estrutura", "subtitle": "Item 1 do Edital • domínio lexical e sintático", "icon": "📖", "cards": [{"id": "en_b11c1", "tag": "Edital 1 • Vocabulário", "term": "Context Clues (Pistas Contextuais)", "verdict": "CONCEITO", "statement": "Quando uma palavra desconhecida aparece em um texto de prova, qual estratégia é mais eficaz?", "logic": "Analisar prefixos/sufixos, cognatos e as palavras vizinhas (definições, exemplos e contrastes) para inferir o sentido.", "trap": "Evite travar em uma única palavra isolada."}, {"id": "en_b11c2", "tag": "Edital 1 • Estrutura", "term": "Cognatos vs. Falsos Cognatos", "verdict": "TRADUÇÃO", "statement": "Compare: \"Actually\" vs. \"Currently\" e \"Eventually\" vs. \"Possibly\".", "logic": "Actually = na verdade. Currently = atualmente. Eventually = por fim / finalmente. Possibly = eventualmente / possivelmente.", "trap": "Top 1 em pegadinhas de tradução do Cebraspe."}, {"id": "en_b11c3", "tag": "Edital 1 • Estrutura", "term": "Nominalização (Noun Phrases)", "verdict": "TRADUÇÃO", "statement": "Traduza: \"Public sector digital transformation strategy\".", "logic": "Estratégia de transformação digital do setor público (leia sempre de trás para frente no núcleo).", "trap": "Em inglês, os modificadores vêm antes do substantivo principal."}, {"id": "en_b11c4", "tag": "Edital 1 • Vocabulário", "term": "Prefixos Negativos", "verdict": "TRADUÇÃO", "statement": "Identifique o efeito de \"un-\", \"in-\", \"dis-\", \"mis-\", \"non-\".", "logic": "Unfair (injusto), inadequate (inadequado), disagree (discordar), mislead (induzir ao erro), non-binding (não vinculante).", "trap": "'Mis-' geralmente indica erro ou má execução, não apenas negação."}, {"id": "en_b11c5", "tag": "Edital 1 • Vocabulário", "term": "Sufixos de Classe de Palavras", "verdict": "CONCEITO", "statement": "Como identificar substantivo, adjetivo e advérbio pelos sufixos?", "logic": "-tion/-ment/-ness (substantivo), -al/-able/-ive (adjetivo), -ly (advérbio, salvo exceções como 'friendly').", "trap": "'Costly' e 'timely' terminam em -ly, mas são adjetivos!"}, {"id": "en_b11c6", "tag": "Edital 1 • Estrutura", "term": "Paráfrase e Sinonímia", "verdict": "CONCEITO", "statement": "Em itens de julgamento, por que o Cebraspe reescreve trechos do texto?", "logic": "Para testar se o candidato domina o sentido equivalente sem depender da cópia literal.", "trap": "Cuidado com palavras que restringem ou ampliam demais o sentido ('only', 'always', 'never')."}, {"id": "en_b11c7", "tag": "Edital 1 • Vocabulário", "term": "Compound Adjectives", "verdict": "TRADUÇÃO", "statement": "Traduza: \"Well-known\", \"long-term\", \"state-of-the-art\".", "logic": "Bem conhecido, de longo prazo, de última geração (tecnologia de ponta).", "trap": "O hífen une termos para atuar como um único adjetivo."}, {"id": "en_b11c8", "tag": "Edital 1 • Vocabulário", "term": "Policy vs. Politics", "verdict": "TRADUÇÃO", "statement": "Diferencie: \"Policy\" e \"Politics\".", "logic": "Policy = política pública / diretriz. Politics = atividade política / disputa partidária.", "trap": "Confusão clássica em textos do Poder Legislativo."}, {"id": "en_b11c9", "tag": "Edital 1 • Vocabulário", "term": "Bill vs. Law / Act", "verdict": "TRADUÇÃO", "statement": "Diferencie: \"Bill\" e \"Act / Law\" no contexto parlamentar.", "logic": "Bill = projeto de lei. Act / Law = lei promulgada/aprovada.", "trap": "Em inglês, 'bill' não é apenas 'conta' ou 'nota'."}]}, {"id": 22, "origId": 12, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Ideias Principais & Implícitas", "subtitle": "Item 1 do Edital • explícito, implícito e inferência", "icon": "💡", "cards": [{"id": "en_b12c1", "tag": "Edital 1 • Ideias", "term": "Main Idea vs. Supporting Detail", "verdict": "CONCEITO", "statement": "Como distinguir a ideia principal das ideias secundárias?", "logic": "A ideia principal resume a tese central do texto/parágrafo; as secundárias são exemplos, dados, citações ou justificativas.", "trap": "Um detalhe verdadeiro pode ser a alternativa ERRADA se a pergunta pedir o foco central."}, {"id": "en_b12c2", "tag": "Edital 1 • Ideias", "term": "Topic Sentence", "verdict": "CONCEITO", "statement": "O que é o 'topic sentence' em um parágrafo em inglês?", "logic": "A frase-núcleo que apresenta o tema e o argumento principal do parágrafo, geralmente na primeira ou segunda linha.", "trap": "Ajuda muito no skimming (leitura rápida)."}, {"id": "en_b12c3", "tag": "Edital 1 • Ideias", "term": "Explicit vs. Implicit Information", "verdict": "CONCEITO", "statement": "Qual a diferença entre informação explícita e implícita?", "logic": "Explícita está escrita no texto; implícita é inferida logicamente a partir de pistas linguísticas, sem extrapolar.", "trap": "Inferência ≠ especulação sem base textual."}, {"id": "en_b12c4", "tag": "Edital 1 • Ideias", "term": "Author's Tone (Tom do Autor)", "verdict": "TRADUÇÃO", "statement": "Identifique os tons: \"Skeptical\", \"Neutral\", \"Advocating\", \"Cautious\".", "logic": "Cético, neutro, defensor/favorável, cauteloso.", "trap": "Verbos e adjetivos avaliativos revelam a atitude do autor."}, {"id": "en_b12c5", "tag": "Edital 1 • Ideias", "term": "Hedging (Atenuação)", "verdict": "TRADUÇÃO", "statement": "Para que servem \"might\", \"tend to\", \"seem to\", \"arguably\"?", "logic": "Para mitigar/atenuar afirmações, indicando probabilidade ou cautela em vez de certeza absoluta.", "trap": "Se o texto diz 'may reduce', dizer 'will eliminate' é ERRADO."}, {"id": "en_b12c6", "tag": "Edital 1 • Ideias", "term": "Ironia e Sarcasmo", "verdict": "CONCEITO", "statement": "Como detectar ironia em textos opinativos em inglês?", "logic": "Quando o sentido literal contradiz o contexto, aspas irônicas ou adjetivos exagerados sugerem crítica.", "trap": "Leitura puramente literal leva ao erro."}, {"id": "en_b12c7", "tag": "Edital 1 • Ideias", "term": "Skimming vs. Scanning", "verdict": "CONCEITO", "statement": "Diferencie 'skimming' e 'scanning'.", "logic": "Skimming = leitura panorâmica para captar a ideia geral. Scanning = busca rápida por dado específico (data, nome, número).", "trap": "Combine ambas para ganhar tempo na prova."}, {"id": "en_b12c8", "tag": "Edital 1 • Ideias", "term": "Extrapolação (Erro Clássico)", "verdict": "CONCEITO", "statement": "Quando uma afirmação é considerada extrapolação no Cebraspe?", "logic": "Quando vai além do que o texto permite concluir, inserindo opiniões externas ou generalizações indevidas.", "trap": "Frase verdadeira no mundo real pode ser ERRADA se não tiver apoio no texto."}, {"id": "en_b12c9", "tag": "Edital 1 • Ideias", "term": "Generalização vs. Particularização", "verdict": "CONCEITO", "statement": "Atenção aos quantificadores: \"all\", \"most\", \"some\", \"few\".", "logic": "All = todos. Most = a maioria. Some = alguns. Few = poucos (sentido negativo). A few = alguns (sentido positivo).", "trap": "Trocar 'some' por 'all' invalida o item."}]}, {"id": 23, "origId": 13, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Relações Intratextuais e Intertextuais", "subtitle": "Item 1 do Edital • coesão, referência e diálogo entre textos", "icon": "🕸️", "cards": [{"id": "en_b13c1", "tag": "Edital 1 • Coesão", "term": "Referência Anafórica", "verdict": "CONCEITO", "statement": "O que é referência anafórica em textos em inglês?", "logic": "Quando um pronome ('it', 'they', 'this', 'which') retoma um termo já mencionado anteriormente.", "trap": "Identificar corretamente o antecedente evita erro de interpretação."}, {"id": "en_b13c2", "tag": "Edital 1 • Coesão", "term": "Referência Catafórica", "verdict": "CONCEITO", "statement": "O que é referência catafórica?", "logic": "Quando a expressão aponta para algo que ainda será mencionado adiante (ex.: 'This is the key point: ...').", "trap": "Menos comum que a anáfora, mas aparece em aberturas de parágrafo."}, {"id": "en_b13c3", "tag": "Edital 1 • Coesão", "term": "The Former vs. The Latter", "verdict": "TRADUÇÃO", "statement": "Uso em frases: \"Between cost and quality, the former is rising, while the latter declined.\"", "logic": "The former = o primeiro citado (cost). The latter = o último citado (quality).", "trap": "Alvo frequente de questões de referenciação."}, {"id": "en_b13c4", "tag": "Edital 1 • Coesão", "term": "Substituição Lexical ('One / Ones')", "verdict": "CONCEITO", "statement": "Em \"This proposal is better than the previous one\", a que se refere 'one'?", "logic": "Substitui o substantivo 'proposal' para evitar repetição.", "trap": "No plural, usa-se 'ones'."}, {"id": "en_b13c5", "tag": "Edital 1 • Coesão", "term": "Elipse Textual", "verdict": "CONCEITO", "statement": "O que ocorre na elipse em \"Some agreed; others didn't\"?", "logic": "Omissão intencional do verbo 'agree', facilmente recuperado pelo contexto.", "trap": "Exige atenção ao verbo principal da oração anterior."}, {"id": "en_b13c6", "tag": "Edital 1 • Intertextualidade", "term": "Intertextualidade Explícita", "verdict": "CONCEITO", "statement": "Quando ocorre intertextualidade explícita?", "logic": "Quando o texto cita diretamente outro autor, documento, lei ou obra (ex.: 'According to the Constitution...').", "trap": "Reconheça as marcas de citação e discurso indireto."}, {"id": "en_b13c7", "tag": "Edital 1 • Intertextualidade", "term": "Intertextualidade Implícita / Alusão", "verdict": "CONCEITO", "statement": "O que é alusão em um editorial em inglês?", "logic": "Referência indireta a um fato histórico, obra literária ou expressão consagrada sem citar a fonte.", "trap": "Enriquece o sentido argumentativo ou irônico."}, {"id": "en_b13c8", "tag": "Edital 1 • Coesão", "term": "Pronomes Demonstrativos e Distância", "verdict": "TRADUÇÃO", "statement": "\"This issue\" vs. \"That issue\" no texto.", "logic": "'This' geralmente aproxima ou destaca o foco atual do autor; 'that' retoma algo mais distante ou de outra visão.", "trap": "Também pode marcar distanciamento crítico."}, {"id": "en_b13c9", "tag": "Edital 1 • Coesão", "term": "Such + Substantivo", "verdict": "TRADUÇÃO", "statement": "Em \"Such measures require oversight\", o que faz 'such'?", "logic": "Retoma as medidas já citadas antes ('tais medidas').", "trap": "Não confundir com 'such a...' usado para ênfase."}]}, {"id": 24, "origId": 14, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Gramática & Conteúdo Semântico", "subtitle": "Item 2 do Edital • tempos, modais, voz passiva e condicionais", "icon": "🔬", "cards": [{"id": "en_b14c1", "tag": "Edital 2 • Gramática", "term": "Present Perfect", "verdict": "TRADUÇÃO", "statement": "\"The committee has approved the draft.\"", "logic": "A comissão aprovou a minuta (ação concluída com relevância no presente ou sem data fechada).", "trap": "Não tem correspondência exata com o pretérito perfeito composto em português."}, {"id": "en_b14c2", "tag": "Edital 2 • Gramática", "term": "Must vs. Have to", "verdict": "TRADUÇÃO", "statement": "\"You must not disclose it\" vs. \"You don't have to sign it.\"", "logic": "Must not = proibição. Don't have to = ausência de obrigação (não precisa).", "trap": "Diferença semântica decisiva em textos normativos."}, {"id": "en_b14c3", "tag": "Edital 2 • Gramática", "term": "May / Might / Could", "verdict": "TRADUÇÃO", "statement": "\"The law may affect small businesses.\"", "logic": "Expressam possibilidade, permissão ou incerteza ('pode ser que afete').", "trap": "Nunca traduza como certeza ('certamente afetará')."}, {"id": "en_b14c4", "tag": "Edital 2 • Gramática", "term": "Should / Ought to", "verdict": "TRADUÇÃO", "statement": "\"Agencies should publish annual reports.\"", "logic": "Expressam recomendação, conselho ou dever moral ('deveriam publicar').", "trap": "Mais brando que 'must'."}, {"id": "en_b14c5", "tag": "Edital 2 • Gramática", "term": "Voz Passiva (Passive Voice)", "verdict": "TRADUÇÃO", "statement": "\"The amendment was rejected by the majority.\"", "logic": "A emenda foi rejeitada pela maioria (foco no objeto/resultado da ação).", "trap": "Muito comum em linguagem oficial e jornalística."}, {"id": "en_b14c6", "tag": "Edital 2 • Gramática", "term": "Zero & First Conditional", "verdict": "TRADUÇÃO", "statement": "\"If the bill passes, it will take effect in June.\"", "logic": "Condição real/provável no futuro ('se o projeto passar, entrará em vigor').", "trap": "Na oração com 'if', não se usa 'will'."}, {"id": "en_b14c7", "tag": "Edital 2 • Gramática", "term": "Second Conditional", "verdict": "TRADUÇÃO", "statement": "\"If they had more time, they would revise the text.\"", "logic": "Situação hipotética ou irreal no presente ('se tivessem mais tempo, revisariam').", "trap": "O verbo no passado ('had') não indica passado real aqui."}, {"id": "en_b14c8", "tag": "Edital 2 • Gramática", "term": "Comparativos e Superlativos", "verdict": "TRADUÇÃO", "statement": "\"The more transparent the process, the greater the trust.\"", "logic": "Quanto mais transparente o processo, maior a confiança.", "trap": "Estrutura proporcional 'the + comparative... the + comparative'."}, {"id": "en_b14c9", "tag": "Edital 2 • Gramática", "term": "Tag Questions e Inversão", "verdict": "CONCEITO", "statement": "\"Not only did they vote, but they also amended the text.\"", "logic": "Inversão auxiliar após advérbio negativo inicial ('Not only did they...') para dar ênfase formal.", "trap": "Não é uma pergunta!"}]}, {"id": 25, "origId": 15, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Inglês Contemporâneo", "subtitle": "Item 3 do Edital • tecnologia, neologismos e linguagem atual", "icon": "🌐", "cards": [{"id": "en_b15c1", "tag": "Edital 3 • Contemporâneo", "term": "Singular 'They'", "verdict": "TRADUÇÃO", "statement": "\"Every citizen should know their rights.\"", "logic": "Uso contemporâneo e inclusivo de 'they/their' para se referir a uma pessoa singular de gênero não especificado.", "trap": "Totalmente aceito no inglês moderno e formal atual."}, {"id": "en_b15c2", "tag": "Edital 3 • Contemporâneo", "term": "Fact-checking / Debunk", "verdict": "TRADUÇÃO", "statement": "Termos atuais: \"Fact-checking\" e \"Debunk\".", "logic": "Fact-checking = checagem de fatos. Debunk = desmentir/desmascarar notícia falsa.", "trap": "Recorrente em textos sobre mídia e democracia."}, {"id": "en_b15c3", "tag": "Edital 3 • Contemporâneo", "term": "Deepfake / Misinformation", "verdict": "TRADUÇÃO", "statement": "Diferencie: \"Misinformation\" vs. \"Disinformation\".", "logic": "Misinformation = informação falsa espalhada sem intenção. Disinformation = desinformação deliberada para enganar.", "trap": "Distinção semântica cobrada em provas atuais."}, {"id": "en_b15c4", "tag": "Edital 3 • Contemporâneo", "term": "Echo chamber", "verdict": "TRADUÇÃO", "statement": "Expressão digital: \"Echo chamber\".", "logic": "Câmara de eco (ambiente online onde só se reforçam opiniões iguais).", "trap": "Associado a algoritmos de redes sociais."}, {"id": "en_b15c5", "tag": "Edital 3 • Contemporâneo", "term": "AI Hallucination", "verdict": "TRADUÇÃO", "statement": "Termo de IA: \"AI hallucination\".", "logic": "Alucinação de IA: geração de informação falsa apresentada com tom confiante.", "trap": "Tema atualíssimo para o Cargo 11 (ASR e IA)."}, {"id": "en_b15c6", "tag": "Edital 3 • Contemporâneo", "term": "Plain Language", "verdict": "TRADUÇÃO", "statement": "Conceito institucional: \"Plain language\".", "logic": "Linguagem simples, clara e acessível ao cidadão.", "trap": "Tendência forte no serviço público internacional."}, {"id": "en_b15c7", "tag": "Edital 3 • Contemporâneo", "term": "Greenwashing", "verdict": "TRADUÇÃO", "statement": "Neologismo: \"Greenwashing\".", "logic": "Prática de promover uma imagem falsa de sustentabilidade ambiental.", "trap": "Combinação de 'green' + 'whitewashing'."}, {"id": "en_b15c8", "tag": "Edital 3 • Contemporâneo", "term": "Cancel culture / Going viral", "verdict": "TRADUÇÃO", "statement": "Expressões: \"Cancel culture\" e \"Go viral\".", "logic": "Cultura do cancelamento / viralizar rapidamente na internet.", "trap": "Usadas em textos sociológicos e midiáticos."}, {"id": "en_b15c9", "tag": "Edital 3 • Contemporâneo", "term": "Accountability", "verdict": "TRADUÇÃO", "statement": "Termo de governança: \"Accountability\".", "logic": "Prestação de contas e responsabilização pelos próprios atos.", "trap": "Não possui tradução única em português; envolve transparência + responsabilidade."}, {"id": "en_b15c10", "tag": "Edital 3 • Contemporâneo", "term": "Human-in-the-loop", "verdict": "TRADUÇÃO", "statement": "Termo técnico atual: \"Human-in-the-loop\".", "logic": "Supervisão humana integrada no ciclo de decisão ou revisão da IA.", "trap": "Também aparece no conteúdo específico do Cargo 11."}]}, {"id": 26, "origId": 16, "module": "ingles", "moduleLabel": "Língua Inglesa", "title": "Questões & Tradução Aplicada", "subtitle": "Mais questões estilo Cebraspe • verso tradução", "icon": "🏆", "cards": [{"id": "en_b16c1", "tag": "Questão • Cebraspe", "term": "Julgue o sentido de 'However'", "verdict": "ERRADO", "statement": "Em \"The text is brief; however, it covers all key points\", o conectivo 'however' pode ser substituído por 'therefore' sem alteração de sentido.", "logic": "'However' (no entanto) expressa contraste; 'therefore' (portanto) expressa conclusão. Tradução: O texto é breve; no entanto, aborda todos os pontos-chave.", "trap": "Substituição entre grupos semânticos distintos sempre altera o sentido."}, {"id": "en_b16c2", "tag": "Questão • Cebraspe", "term": "Julgue 'Despite' vs 'Although'", "verdict": "ERRADO", "statement": "Na frase \"Despite the rain, the march continued\", é gramaticalmente correto substituir 'Despite' por 'Although' mantendo o restante intacto.", "logic": "'Although' exige oração (verbo), enquanto 'despite' aceita substantivo. Tradução: Apesar da chuva, a marcha continuou.", "trap": "Equivalência semântica ≠ equivalência sintática automática."}, {"id": "en_b16c3", "tag": "Questão • Cebraspe", "term": "Julgue 'May' (modal)", "verdict": "CERTO", "statement": "No trecho \"Automated tools may speed up transcription\", o modal 'may' indica possibilidade, e não obrigação.", "logic": "Tradução: Ferramentas automatizadas podem acelerar a transcrição.", "trap": "Modais de possibilidade reduzem o grau de certeza."}, {"id": "en_b16c4", "tag": "Questão • Cebraspe", "term": "Julgue 'Eventually'", "verdict": "ERRADO", "statement": "Na frase \"The bill was eventually approved\", 'eventually' significa 'raramente' ou 'ocasionalmente'.", "logic": "'Eventually' significa 'por fim / finalmente / com o tempo'. Tradução: O projeto foi por fim aprovado.", "trap": "Clássico falso cognato de 'eventualmente'."}, {"id": "en_b16c5", "tag": "Questão • Cebraspe", "term": "Julgue 'Unless'", "verdict": "CERTO", "statement": "\"Unless lawmakers intervene, the rule will expire\" equivale a \"If lawmakers do not intervene, the rule will expire.\"", "logic": "'Unless' equivale a 'if... not'. Tradução: A menos que os parlamentares intervenham, a regra expirará.", "trap": "Equivalência exata muito cobrada."}, {"id": "en_b16c6", "tag": "Questão • Cebraspe", "term": "Julgue 'Account for'", "verdict": "CERTO", "statement": "Em \"Digital records account for 80% of the archive\", o phrasal verb significa 'representam'.", "logic": "Tradução: Registros digitais representam 80% do acervo.", "trap": "Também pode significar 'explicar' em outros contextos."}, {"id": "en_b16c7", "tag": "Questão • Cebraspe", "term": "Julgue 'Rule out'", "verdict": "ERRADO", "statement": "Em \"The chair did not rule out an extension\", o presidente 'aprovou imediatamente' a prorrogação.", "logic": "'Rule out' significa descartar; 'did not rule out' = não descartou. Tradução: O presidente não descartou uma prorrogação.", "trap": "Atenção à negação antes de verbo negativo."}, {"id": "en_b16c8", "tag": "Questão • Cebraspe", "term": "Julgue 'In the long run'", "verdict": "CERTO", "statement": "A expressão \"in the long run\" indica uma perspectiva de longo prazo.", "logic": "Tradução: A longo prazo / no decorrer do tempo.", "trap": "Oposta a 'in the short run'."}, {"id": "en_b16c9", "tag": "Questão • Cebraspe", "term": "Julgue 'The latter'", "verdict": "CERTO", "statement": "Em \"Between speed and accuracy, the latter is paramount\", 'the latter' refere-se a 'accuracy'.", "logic": "'The latter' retoma o segundo/último elemento citado. Tradução: Entre rapidez e precisão, a última é primordial.", "trap": "Lembre: Former = First; Latter = Last."}, {"id": "en_b16c10", "tag": "Questão • Cebraspe", "term": "Julgue 'Bite the bullet'", "verdict": "CERTO", "statement": "A expressão \"bite the bullet\" significa enfrentar uma decisão difícil com coragem e determinação.", "logic": "Tradução figurada: Encarar a realidade difícil e agir.", "trap": "Finalização da trilha — você completou os 150 flashcards!"}]}];
+    const STORAGE_KEY = "camara_cargo11_unified_gold_v1";
+    const TOTAL_CARDS = BLOCKS.reduce((s, b) => s + b.cards.length, 0);
+
+    let state = {
+      cpfMasked: "",
+      darkMode: true,
+      xp: 0,
+      streak: 0,
+      lastStudyDate: "",
+      mastered: {},
+      reinforce: {},
+      soundEnabled: true,
+      activeFilter: "all"
+    };
+
+    let activeBlock = null;
+    let isReviewMode = false;
+    let queue = [];
+    let isFlipped = false;
+    let sessionXp = 0;
+
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (_) {}
+      checkStreak();
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+    function checkStreak() {
+      if (!state.lastStudyDate) { state.streak = 0; return; }
+      const diff = Math.round((new Date(todayISO() + "T00:00:00") - new Date(state.lastStudyDate + "T00:00:00")) / 86400000);
+      if (diff > 1) state.streak = 0;
+    }
+    function bumpStreak() {
+      const today = todayISO();
+      if (state.lastStudyDate !== today) {
+        const diff = state.lastStudyDate
+          ? Math.round((new Date(today + "T00:00:00") - new Date(state.lastStudyDate + "T00:00:00")) / 86400000)
+          : 0;
+        state.streak = diff === 1 ? (state.streak || 0) + 1 : 1;
+        state.lastStudyDate = today;
+      }
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle("dark", !!state.darkMode);
+      document.getElementById("btn-theme").textContent = state.darkMode ? "☀️" : "🌙";
+    }
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        if (type === "flip") {
+          osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(720, now + 0.06);
+          gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now); osc.stop(now + 0.08);
+        } else if (type === "master") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.07); osc.frequency.setValueAtTime(880, now + 0.14);
+          gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.28);
+        } else if (type === "review") {
+          osc.frequency.setValueAtTime(340, now); osc.frequency.exponentialRampToValueAtTime(240, now + 0.12);
+          gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now); osc.stop(now + 0.14);
+        } else if (type === "complete") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+            o.type = "triangle"; o.frequency.setValueAtTime(freq, now + i * 0.09);
+            g.gain.setValueAtTime(0.10, now + i * 0.09); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.3);
+            o.connect(g); g.connect(audioCtx.destination); o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.3);
+          });
+        }
+      } catch (_) {}
+    }
+
+    function formatCPF(raw) {
+      return raw.replace(/\D/g, "").slice(0, 11)
+        .replace(/(\d{3})(\d)/, "$1.$2")
+        .replace(/(\d{3})(\d)/, "$1.$2")
+        .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+    }
+    function isValidCPF(f) {
+      const d = f.replace(/\D/g, "");
+      return d.length === 11 && !/^(\d)\1{10}$/.test(d);
+    }
+    function maskCPF(f) {
+      const d = f.replace(/\D/g, "");
+      return d.length === 11 ? `${d.slice(0,3)}.***.***-${d.slice(9,11)}` : f;
+    }
+    function applyWatermark(masked) {
+      const el = document.getElementById("watermark-overlay");
+      if (!masked) { el.style.backgroundImage = "none"; return; }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="440" height="220"><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="#d4af37" font-family="Orbitron,sans-serif" font-weight="800" font-size="13" transform="rotate(-22 220 110)">${masked} • CÂMARA CARGO 11</text></svg>`;
+      el.style.backgroundImage = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.style.opacity = "1";
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.opacity = "0"; }, 2200);
+    }
+
+    function findCard(cardId) {
+      for (const b of BLOCKS) {
+        const c = b.cards.find(x => x.id === cardId);
+        if (c) return { block: b, card: c };
+      }
+      return null;
+    }
+
+    function getReinforceIds() {
+      return Object.keys(state.reinforce).filter(id => state.reinforce[id]);
+    }
+
+    function updateHeader() {
+      const masteredCount = Object.keys(state.mastered).filter(id => state.mastered[id]).length;
+      const revCount = getReinforceIds().length;
+      document.getElementById("stat-streak").textContent = state.streak || 0;
+      document.getElementById("stat-xp").textContent = state.xp || 0;
+      document.getElementById("stat-mastered").textContent = `${masteredCount}/${TOTAL_CARDS}`;
+      document.getElementById("stat-review-count").textContent = revCount;
+      document.getElementById("overall-progress-bar").style.width = `${Math.round((masteredCount / TOTAL_CARDS) * 100)}%`;
+      document.getElementById("btn-sound").textContent = state.soundEnabled ? "🔊" : "🔇";
+
+      const revBtn = document.getElementById("btn-start-review");
+      const revDesc = document.getElementById("review-bar-desc");
+      if (revCount > 0) {
+        revBtn.disabled = false;
+        revBtn.classList.remove("opacity-50", "cursor-not-allowed");
+        revDesc.textContent = `${revCount} ${revCount === 1 ? "item marcado" : "itens marcados"} para reforço rápido.`;
+      } else {
+        revBtn.disabled = true;
+        revBtn.classList.add("opacity-50", "cursor-not-allowed");
+        revDesc.textContent = "Nenhum item marcado para reforço no momento.";
+      }
+    }
+
+    function updateFilterTabs() {
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === state.activeFilter);
+      });
+    }
+
+    function renderPath() {
+      updateFilterTabs();
+      const container = document.getElementById("path-container");
+      container.innerHTML = "";
+      let blocksDone = 0;
+
+      const visibleBlocks = state.activeFilter === "all"
+        ? BLOCKS
+        : BLOCKS.filter(b => b.module === state.activeFilter);
+
+      BLOCKS.forEach(b => {
+        if (b.cards.every(c => state.mastered[c.id])) blocksDone++;
+      });
+
+      visibleBlocks.forEach((block) => {
+        const done = block.cards.filter(c => state.mastered[c.id]).length;
+        const total = block.cards.length;
+        const pct = Math.round((done / total) * 100);
+        const isDone = done === total;
+        const isProg = done > 0 && !isDone;
+
+        const nodeCls = isDone ? "node-done" : isProg ? "node-progress" : "node-pending";
+        const badgeCls = isDone
+          ? "bg-amber-400/20 text-amber-300 border border-amber-400/40"
+          : "bg-sky-500/15 text-sky-400 border border-sky-400/30";
+        const modBadgeCls = block.module === "proc_leg"
+          ? "bg-amber-500/15 text-amber-300"
+          : "bg-cyan-500/15 text-cyan-300";
+
+        const item = document.createElement("div");
+        item.innerHTML = `
+          <button class="path-node surface flex items-center gap-3.5 w-full rounded-2xl p-3.5 border text-left cursor-pointer">
+            <div class="path-node-circle ${nodeCls}">${block.icon}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${modBadgeCls}">${block.moduleLabel} • B${block.origId}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${isDone ? "✦ " : ""}${done}/${total}</span>
+              </div>
+              <div class="font-bold text-sm sm:text-base truncate">${block.title}</div>
+              <div class="text-xs muted truncate">${block.subtitle}</div>
+              <div class="w-full h-1.5 bg-slate-500/20 rounded-full mt-2 overflow-hidden">
+                <div class="h-full rounded-full transition-all" style="width:${pct}%; background: ${isDone ? 'linear-gradient(90deg,#b8860b,#f5d061)' : 'linear-gradient(90deg,#0284c7,#38bdf8)'}"></div>
+              </div>
+            </div>
+          </button>
+        `;
+        item.querySelector("button").addEventListener("click", () => startBlock(block.id, false));
+        container.appendChild(item);
+      });
+
+      document.getElementById("path-blocks-done").textContent = `${blocksDone}/${BLOCKS.length}`;
+      updateHeader();
+    }
+
+    function showView(viewId) {
+      ["view-path", "view-study", "view-complete"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startBlock(blockId, forceReplay) {
+      activeBlock = BLOCKS.find(b => b.id === blockId);
+      if (!activeBlock) return;
+      isReviewMode = false;
+      sessionXp = 0;
+
+      if (forceReplay) {
+        activeBlock.cards.forEach(c => delete state.mastered[c.id]);
+        saveState();
+      }
+
+      queue = activeBlock.cards.filter(c => !state.mastered[c.id]).map(c => c.id);
+      if (!queue.length) queue = activeBlock.cards.map(c => c.id);
+      showView("view-study");
+      renderCard();
+    }
+
+    function startReviewMode() {
+      const ids = getReinforceIds();
+      if (!ids.length) return showToast("Marque itens como 'Reforçar' para revisar!");
+      isReviewMode = true;
+      activeBlock = null;
+      sessionXp = 0;
+      queue = ids;
+      showView("view-study");
+      renderCard();
+    }
+
+    function renderCard() {
+      if (!queue.length) return completeSession();
+      isFlipped = false;
+      document.getElementById("flashcard").classList.remove("is-flipped");
+      const btns = document.getElementById("action-buttons");
+      btns.classList.add("opacity-40", "pointer-events-none");
+
+      const found = findCard(queue[0]);
+      if (!found) { queue.shift(); return renderCard(); }
+      const { block, card } = found;
+
+      if (isReviewMode) {
+        document.getElementById("study-unit-title").textContent = "🎯 Revisão Rápida (Unificada)";
+        document.getElementById("study-progress-text").textContent = `${queue.length} restante(s)`;
+        document.getElementById("study-progress-bar").style.width = "45%";
+      } else {
+        const done = block.cards.filter(c => state.mastered[c.id]).length;
+        document.getElementById("study-unit-title").textContent = `${block.moduleLabel} • Bloco ${block.origId}: ${block.title}`;
+        document.getElementById("study-progress-text").textContent = `${done} / ${block.cards.length}`;
+        document.getElementById("study-progress-bar").style.width = `${Math.round((done / block.cards.length) * 100)}%`;
+      }
+
+      document.getElementById("card-module-pill").textContent = block.moduleLabel;
+      document.getElementById("card-front-label").textContent = block.module === "ingles" ? "Frente (Inglês / Questão)" : "Afirmativa Estilo Cebraspe (Certo ou Errado?)";
+      document.getElementById("card-tag").textContent = card.tag;
+      document.getElementById("card-counter").textContent = `${queue.length} na fila`;
+      document.getElementById("card-front-term").textContent = card.term;
+      document.getElementById("card-front-statement").textContent = card.statement;
+
+      const vBadge = document.getElementById("card-verdict-badge");
+      if (card.verdict === "CERTO") {
+        vBadge.textContent = "✦ GABARITO: CERTO";
+        vBadge.className = "px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[11px] font-display font-bold uppercase tracking-wider";
+      } else if (card.verdict === "ERRADO") {
+        vBadge.textContent = "✕ GABARITO: ERRADO";
+        vBadge.className = "px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-400 text-[11px] font-display font-bold uppercase tracking-wider";
+      } else if (card.verdict === "CONCEITO") {
+        vBadge.textContent = "💡 CONCEITO";
+        vBadge.className = "px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/45 text-purple-300 text-[11px] font-display font-bold uppercase tracking-wider";
+      } else {
+        vBadge.textContent = "🇧🇷 TRADUÇÃO";
+        vBadge.className = "px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/45 text-sky-300 text-[11px] font-display font-bold uppercase tracking-wider";
+      }
+
+      document.getElementById("card-back-logic").textContent = card.logic;
+      document.getElementById("card-back-trap").textContent = card.trap;
+    }
+
+    function flipCard() {
+      if (document.getElementById("view-study").classList.contains("hidden")) return;
+      isFlipped = !isFlipped;
+      document.getElementById("flashcard").classList.toggle("is-flipped", isFlipped);
+      playTone("flip");
+      if (isFlipped) document.getElementById("action-buttons").classList.remove("opacity-40", "pointer-events-none");
+    }
+
+    function handleReview() {
+      if (!queue.length) return;
+      const id = queue.shift();
+      state.reinforce[id] = true;
+      saveState();
+      queue.push(id);
+      playTone("review");
+      updateHeader();
+      showToast("Marcado para Revisão Rápida ↻");
+      renderCard();
+    }
+
+    function handleMaster() {
+      if (!queue.length) return;
+      const id = queue.shift();
+      state.mastered[id] = true;
+      delete state.reinforce[id];
+      state.xp += 10;
+      sessionXp += 10;
+      bumpStreak();
+      saveState();
+      playTone("master");
+      updateHeader();
+      if (!queue.length) completeSession();
+      else renderCard();
+    }
+
+    function completeSession() {
+      playTone("complete");
+      document.getElementById("complete-unit-name").textContent = isReviewMode
+        ? "Você concluiu todos os itens da Revisão Rápida!"
+        : `Você concluiu ${activeBlock.moduleLabel} • Bloco ${activeBlock.origId}: ${activeBlock.title}!`;
+      document.getElementById("complete-xp-earned").textContent = `+${sessionXp} ⚡`;
+      document.getElementById("complete-streak").textContent = `${state.streak}d 🔥`;
+      document.getElementById("btn-complete-replay").classList.toggle("hidden", isReviewMode);
+      showView("view-complete");
+      updateHeader();
+    }
+
+    function init() {
+      loadState();
+      applyTheme();
+
+      const cpfModal = document.getElementById("cpf-modal");
+      const cpfInput = document.getElementById("cpf-input");
+      const cpfError = document.getElementById("cpf-error");
+
+      cpfInput.addEventListener("input", (e) => {
+        e.target.value = formatCPF(e.target.value);
+        cpfError.classList.add("hidden");
+      });
+      document.getElementById("cpf-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!isValidCPF(cpfInput.value.trim())) return cpfError.classList.remove("hidden");
+        state.cpfMasked = maskCPF(cpfInput.value.trim());
+        saveState(); applyWatermark(state.cpfMasked);
+        cpfModal.classList.add("hidden");
+        renderPath();
+        showToast("Sistema liberado! Bons estudos.");
+      });
+      if (state.cpfMasked) {
+        applyWatermark(state.cpfMasked);
+        cpfModal.classList.add("hidden");
+      }
+
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeFilter = btn.dataset.filter;
+          saveState();
+          renderPath();
+        });
+      });
+
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        state.darkMode = !state.darkMode;
+        saveState(); applyTheme();
+        showToast(state.darkMode ? "Modo Escuro ativado 🌙" : "Modo Claro ativado ☀️");
+      });
+      document.getElementById("btn-sound").addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        saveState(); updateHeader();
+        showToast(state.soundEnabled ? "Sons ativados 🔊" : "Sons desativados 🔇");
+      });
+
+      document.getElementById("btn-home").addEventListener("click", () => { renderPath(); showView("view-path"); });
+      document.getElementById("btn-back-path").addEventListener("click", () => { renderPath(); showView("view-path"); });
+      document.getElementById("btn-complete-home").addEventListener("click", () => { renderPath(); showView("view-path"); });
+      document.getElementById("btn-complete-replay").addEventListener("click", () => { if (activeBlock) startBlock(activeBlock.id, true); });
+
+      document.getElementById("btn-start-review").addEventListener("click", startReviewMode);
+      document.getElementById("btn-top-review").addEventListener("click", startReviewMode);
+
+      document.getElementById("flashcard").addEventListener("click", flipCard);
+      document.getElementById("btn-review").addEventListener("click", handleReview);
+      document.getElementById("btn-master").addEventListener("click", handleMaster);
+
+      const infoModal = document.getElementById("cpf-info-modal");
+      document.getElementById("btn-cpf-info").addEventListener("click", () => {
+        document.getElementById("cpf-info-value").textContent = state.cpfMasked || "Não informado";
+        infoModal.classList.remove("hidden"); infoModal.classList.add("flex");
+      });
+      document.getElementById("btn-close-cpf-info").addEventListener("click", () => {
+        infoModal.classList.add("hidden"); infoModal.classList.remove("flex");
+      });
+      document.getElementById("btn-change-cpf").addEventListener("click", () => {
+        infoModal.classList.add("hidden"); infoModal.classList.remove("flex");
+        cpfInput.value = ""; cpfModal.classList.remove("hidden");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.code === "Space" && !document.getElementById("view-study").classList.contains("hidden")) {
+          e.preventDefault(); flipCard();
+        }
+      });
+
+      renderPath();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
